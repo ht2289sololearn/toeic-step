@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="自編多益風格練習：程度測驗估分、上萬道題目、四選項詳解、錯題複習、口說練習">
+</head>
+<body>
+<title>TOEIC Step 多益學習(我不想看廣告)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, encouraging but exam-serious
+   IDEA a TOEIC answer sheet and score report: bubbles, a 10–990 scale, highlighter marks
+   PICTURE the score scale 10–990 drawn large with the learner's marker; in drills, the question card itself
+   COLOUR white ground, cobalt #1f3fd1 lead, highlighter yellow #ffd84a accent, green right / red wrong
+   TYPE Archivo 800 for numbers and English + Noto Sans TC
+   LAYOUT one centred column ≤ 880px; top bar with tabs; phone stacks everything, tabs scroll */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--panel:light-dark(#f3f5fc,#171c2e);--line:light-dark(#d9def0,#2a3150);--ink:light-dark(#15192a,#eef0f8);--mute:light-dark(#5a6178,#a3aac2);--blue:light-dark(#1f3fd1,#7d95ff);--blueField:light-dark(#1f3fd1,#1a2a78);--hl:light-dark(#ffd84a,#e6bf2e);--ok:light-dark(#0f7a4f,#4fd39a);--okbg:light-dark(#e3f6ec,#12301f);--bad:light-dark(#c8321b,#ff7a63);--badbg:light-dark(#fde8e3,#3a1913)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.en,.num{font-family:Archivo,"Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--blueField);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--blueField);z-index:6}
+.bar{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}
+.brand{font:800 20px/1 Archivo,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand i{width:18px;height:18px;border-radius:50%;background:var(--hl);display:inline-block;box-shadow:inset 0 0 0 3px #fff}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav button{background:none;border:0;color:#dfe5ff;font:500 15px "Noto Sans TC",sans-serif;padding:8px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;min-height:40px}
+nav button[aria-current=true]{background:#fff;color:#1f3fd1;font-weight:700}
+nav button:hover{background:rgba(255,255,255,.16)}
+main{padding-block:24px 64px}
+h1{font:900 clamp(28px,5vw,40px)/1.1 "Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+h2{font:700 21px/1.3 "Noto Sans TC",sans-serif;margin:28px 0 10px}
+h3{font:700 17px/1.4 "Noto Sans TC",sans-serif;margin:16px 0 6px}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.btn{font:700 16px "Noto Sans TC",sans-serif;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:999px;padding:10px 20px;cursor:pointer;min-height:46px}
+.btn{color:light-dark(#ffffff,#0e1220)}
+.btn.ghost{background:transparent;color:var(--blue)}
+.oxl{display:grid;gap:8px;margin:8px 0 4px}
+.oxi{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.oxi.ok{border-color:var(--ok);background:var(--okbg)}
+.oxi.mine:not(.ok){border-color:var(--bad);background:var(--badbg)}
+.oxi .bub{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 13px Archivo,sans-serif}
+.oxi.ok .bub{background:var(--ok);border-color:var(--ok);color:#fff}
+.oxi.mine:not(.ok) .bub{background:var(--bad);border-color:var(--bad);color:#fff}
+.oxi b.en{font-size:16px}
+.oxi small{font-weight:700;margin-left:6px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.opt:focus-visible,nav button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gauge{margin:48px 0 8px}
+.scale{position:relative;height:64px}
+.zones{display:flex;height:100%;border-radius:10px;overflow:hidden;border:2px solid var(--ink)}
+.zones div{display:flex;align-items:flex-end;padding:6px 8px;font-size:13px;font-weight:700;color:#15192a}
+.z1{background:#dfe5ff}.z2{background:#b7c5ff}.z3{background:#8ea3ff}.z4{background:#ffd84a}
+.marker{position:absolute;top:-10px;bottom:-10px;width:4px;background:var(--ink);transform:translateX(-2px);border-radius:2px}
+.marker b{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font:800 16px Archivo,sans-serif;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.ticks{position:relative;height:20px;font:600 13px Archivo,sans-serif;color:var(--mute);margin-top:12px}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.big{font:800 clamp(56px,12vw,96px)/1 Archivo,sans-serif;letter-spacing:-.03em;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:18px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:800 28px/1.1 Archivo,sans-serif}
+.stat span{font-size:14px;color:var(--mute)}
+.qcard{border:2px solid var(--ink);border-radius:16px;padding:clamp(16px,3vw,28px);background:var(--bg)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mute)}
+.tag.hot{background:var(--hl);color:#15192a;border-color:transparent}
+.passage{background:var(--panel);border-left:4px solid var(--blue);padding:12px 14px;border-radius:6px;margin-bottom:14px;font-size:15px;white-space:pre-line}
+.stem{font:500 clamp(19px,2.6vw,23px)/1.5 Archivo,"Noto Sans TC",sans-serif;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font:500 17px Archivo,"Noto Sans TC",sans-serif;cursor:pointer;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt .bub{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 14px Archivo,sans-serif}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .bub{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .bub{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.pick .bub{background:var(--ink);color:var(--bg)}
+.opt:disabled{cursor:default}
+.progress{height:8px;background:var(--panel);border-radius:4px;overflow:hidden;margin:8px 0 18px}
+.progress i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.explain{margin-top:18px;border-top:2px dashed var(--line);padding-top:14px}
+.verdict{font:800 20px "Noto Sans TC",sans-serif;margin-bottom:6px}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin-top:12px}
+.learn div{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:15px}
+.learn b{display:block;margin-bottom:4px;color:var(--blue)}
+mark{background:var(--hl);color:#15192a;padding:0 3px;border-radius:3px}
+.bars{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.btrack{height:14px;background:var(--panel);border-radius:7px;overflow:hidden}
+.btrack i{display:block;height:100%;background:var(--blue)}
+.btrack i.low{background:var(--bad)}
+.say{font:600 clamp(22px,3.4vw,30px)/1.45 Archivo,sans-serif;margin:6px 0 10px}
+.w{display:inline-block;padding:0 3px;border-radius:4px;margin:1px 0}
+.w.ok{background:var(--okbg);color:var(--ok)}
+.w.bad{background:var(--badbg);color:var(--bad);text-decoration:underline wavy}
+.w.miss{color:var(--mute);text-decoration:line-through}
+.mic{width:76px;height:76px;border-radius:50%;border:0;background:var(--bad);color:#fff;font:700 15px "Noto Sans TC",sans-serif;cursor:pointer;box-shadow:0 0 0 6px var(--badbg)}
+.mic.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px var(--badbg)}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none}.progress i{transition:none}}
+.heard{min-height:1.6em;font:500 18px Archivo,sans-serif;color:var(--mute)}
+ul.issues{padding-left:20px;margin:8px 0}
+ul.issues li{margin-bottom:6px}
+.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:28px;padding-top:12px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:500}
+.ai-out{white-space:pre-wrap;font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;z-index:9;max-width:90vw}
+@media(max-width:600px){.bar{gap:6px}nav{margin-left:0;width:100%}nav button{padding:8px 10px;font-size:14px}.zones div{font-size:11px;padding:4px}.brow{grid-template-columns:6em minmax(0,1fr) 3em}}
+</style>
+
+<header><div class="wrap bar">
+  <div class="brand"><i></i>TOEIC Step</div>
+  <nav id="nav" hidden>
+    <button data-v="home">首頁</button>
+    <button data-v="practice">練習題</button>
+    <button data-v="speak">口說練習</button>
+    <button data-v="book">錯題本</button>
+  </nav>
+</div></header>
+<main class="wrap" id="app"><p class="mute">載入中…</p></main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+/* ---------- 題庫（全部為自編多益風格題，非 ETS 官方試題）。o[0] 永遠是正解，出題時會打亂順序 ---------- */
+const BANK=[
+{id:"b01",lv:1,f:3,cat:"動詞形式",tp:"辦公室",q:"Please ____ the meeting agenda before Monday.",o:["review","reviews","reviewing","reviewed"],zh:"請在星期一前看過會議議程。",why:"Please 開頭是祈使句，後面直接接原形動詞，所以選 review。reviews 是第三人稱單數、reviewing 是 V-ing、reviewed 是過去式，都不能直接放在 Please 後面。",mean:"review (v.) 檢查、審閱；(n.) 評論、檢討",use:"review the agenda / review a report / a performance review（績效考核）",mem:"re-（再一次）+ view（看）＝再看一次 → 審閱。看到 Please ___ 就先想「原形動詞」。"},
+{id:"b02",lv:1,f:3,cat:"單字",tp:"辦公室",q:"All staff must ____ the safety training on Friday.",o:["attend","arrive","join in","visit"],zh:"所有員工都必須參加星期五的安全訓練。",why:"「參加、出席」會議或訓練，多益最常用 attend + 活動。arrive 要接 at/in（arrive at the office）；join in 多用在加入正在進行的活動、語氣口語；visit 是拜訪地點或人，不是出席課程。",mean:"attend (v.) 出席、參加",use:"attend a meeting / attend a conference / attend a training session。注意：attend 後面直接接名詞，不加 to。",mem:"at-tend：「人往（at）那邊去（tend）」→ 出席。名詞 attendance（出席率）、attendee（出席者）也常考。"},
+{id:"b03",lv:1,f:3,cat:"單字",tp:"辦公室",q:"We need to ____ the deadline for the sales report.",o:["meet","catch","reach up","arrive"],zh:"我們必須趕上業務報告的截止期限。",why:"meet a deadline 是固定搭配，意思是「趕上期限」。catch 是趕上車或抓住；reach up 是往上伸手；arrive 是不及物動詞，不能直接接受詞。",mean:"deadline (n.) 截止期限",use:"meet the deadline（趕上）/ miss the deadline（錯過）/ extend the deadline（延長）",mem:"把 deadline 和 meet 當成一組來背：「跟期限見面」＝準時到。搭配詞比單字更重要。"},
+{id:"b04",lv:1,f:3,cat:"介系詞",tp:"行程",q:"The conference will begin ____ Monday morning.",o:["on","in","at","by"],zh:"研討會將在星期一早上開始。",why:"特定某一天（含某天的早上）用 on：on Monday、on Monday morning。in 用在月份、年份或一般的 in the morning；at 用在時刻（at 9 a.m.）；by 是「在…之前」，語意不對。",mean:"時間介系詞 at / on / in",use:"at + 時刻（at noon）、on + 日期或星期（on May 3）、in + 月／年／季（in June）",mem:"由小到大：at（點）→ on（天）→ in（更長的時間）。只要出現星期幾，就用 on。"},
+{id:"b05",lv:1,f:2,cat:"單字",tp:"客服",q:"The customer requested a ____ because the product was damaged.",o:["refund","deadline","agenda","luggage"],zh:"因為商品損壞，顧客要求退款。",why:"商品壞了，顧客要的是 refund（退款）。deadline 截止期限、agenda 議程、luggage 行李，都和語意不合。",mean:"refund (n./v.) 退款；退還",use:"request a refund / issue a refund（退款給顧客）/ a full refund（全額退款）",mem:"re-（回）+ fund（錢）＝錢回來。相關字 replacement（換貨），客服情境常一起出現。"},
+{id:"b06",lv:1,f:3,cat:"動詞形式",tp:"郵件",q:"Could you ____ me the invoice by e-mail?",o:["send","sending","sent","to send"],zh:"可以請你用電子郵件把請款單寄給我嗎？",why:"Could you 後面接原形動詞，所以是 send。sending、sent、to send 都不能直接放在助動詞 could 後面。",mean:"invoice (n.) 請款單、發票",use:"send an invoice / pay an invoice / the invoice is due（請款單到期）",mem:"助動詞（can, could, will, would, should, must）後面一律原形。看到 Could you ___ 直接選原形。"},
+{id:"b07",lv:1,f:2,cat:"時態語態",tp:"物流",q:"The package ____ at our office this morning.",o:["arrived","arrives","arriving","will arrive"],zh:"包裹今天早上送到我們辦公室了。",why:"this morning 出現在一般敘述中，代表已經發生的事，用過去式 arrived。arriving 不能單獨當動詞；arrives 是習慣或時刻表；will arrive 是未來。",mean:"package (n.) 包裹",use:"receive a package / deliver a package / The package arrived.",mem:"找「時間線索」：yesterday、last week、this morning（已過）→ 過去式。"},
+{id:"b08",lv:1,f:2,cat:"詞性",tp:"旅館",q:"Our hotel offers free breakfast to all ____.",o:["guests","guest","guesting","guested"],zh:"我們飯店提供所有房客免費早餐。",why:"all 後面接可數名詞要用複數，所以選 guests。guest 是單數；guesting、guested 不是正確用法。",mean:"guest (n.) 房客、客人",use:"hotel guests / guest room（客房）/ a guest speaker（客座講者）",mem:"all / many / several / a few + 複數名詞。看到 all 先檢查字尾有沒有 s。"},
+{id:"b09",lv:1,f:3,cat:"詞性",tp:"交通",q:"Please check the ____ time on your ticket.",o:["departure","depart","departed","departing"],zh:"請確認票上的出發時間。",why:"the ___ time 中間要放名詞來修飾 time（名詞＋名詞的複合名詞），departure time 是固定說法。depart 是動詞；departed、departing 雖可當形容詞，但 departure time 才是慣用語。",mean:"departure (n.) 出發、離開；動詞 depart",use:"departure time / departure gate / arrival and departure（抵達與出發）",mem:"-ure 結尾多半是名詞：departure、failure、procedure。機場看板 Departures＝出境。"},
+{id:"b10",lv:1,f:3,cat:"詞性",tp:"人事",q:"Ms. Chen is highly ____ for the manager position.",o:["qualified","qualify","qualification","qualifies"],zh:"陳小姐非常符合經理職位的資格。",why:"be 動詞後面加副詞 highly，再接形容詞，所以選 qualified（符合資格的）。qualify 是動詞、qualification 是名詞、qualifies 是第三人稱動詞。",mean:"qualified (adj.) 符合資格的、合格的",use:"be qualified for + 職位 / a qualified candidate / highly qualified",mem:"字尾判斷詞性：-ed 形容詞常描述人的狀態；-tion 是名詞。highly、very 後面通常接形容詞。"},
+{id:"b11",lv:1,f:2,cat:"單字",tp:"行銷",q:"Customers can receive a 10 percent ____ on all items this week.",o:["discount","refund","fee","budget"],zh:"本週顧客所有商品都可享有九折優惠。",why:"a 10 percent ___ on items 表示「打折」，選 discount。refund 是退款（買了之後退錢）；fee 是手續費；budget 是預算。",mean:"discount (n.) 折扣",use:"offer a discount / a 20% discount on + 商品 / at a discount（打折地）",mem:"10 percent discount＝打九折（減去 10%），中文換算別弄反。"},
+{id:"b12",lv:1,f:3,cat:"詞性",tp:"設施",q:"The elevator is closed for routine ____.",o:["maintenance","maintain","maintained","maintains"],zh:"電梯因例行維護而暫停使用。",why:"介系詞 for 後面要接名詞，routine 是形容詞修飾後面的名詞，所以選 maintenance。其他三個都是動詞形式。",mean:"maintenance (n.) 維護、保養；動詞 maintain",use:"routine maintenance / maintenance staff / under maintenance",mem:"maintain → maintenance：拼法會變（ai → e），常考拼字和詞性。-ance 結尾＝名詞。"},
+{id:"b13",lv:1,f:2,cat:"詞性",tp:"旅館",q:"I'd like to make a ____ for two nights.",o:["reservation","reserve","reserved","reserving"],zh:"我想預訂兩晚。",why:"冠詞 a 後面需要名詞，make a reservation 是固定用法。reserve 是動詞；reserved、reserving 不是名詞。",mean:"reservation (n.) 預訂、預約",use:"make a reservation / confirm a reservation / cancel a reservation",mem:"make 常和名詞搭配：make a reservation、make a decision、make an appointment。"},
+{id:"b14",lv:1,f:2,cat:"單字",tp:"辦公室",q:"Mr. Lopez will ____ the handouts to everyone at the meeting.",o:["distribute","contribute","attribute","describe"],zh:"羅培茲先生會在會議上把講義發給大家。",why:"把講義「分發」給大家是 distribute ... to ...。contribute 是貢獻；attribute 是歸因於；describe 是描述。四個字長得很像，是多益最愛的陷阱。",mean:"distribute (v.) 分發、分配",use:"distribute A to B / distribute flyers（發傳單）/ distribution（名詞：配送、分配）",mem:"dis-（分開）+ tribute（給）＝分開給出去 → 分發。con-（一起）tribute＝一起給 → 貢獻。"},
+{id:"b15",lv:1,f:2,cat:"閱讀理解",tp:"公告",t:"NOTICE\nThe third-floor kitchen will be closed from May 3 to May 5 for renovation. During this period, employees may use the kitchen on the second floor. We apologize for any inconvenience.",q:"Why will the kitchen be closed?",o:["For renovation","For a safety inspection","Because of a holiday","Because of a staff meeting"],zh:"三樓廚房將於 5/3–5/5 因整修關閉，期間員工可使用二樓廚房。",why:"公告第一句直接寫 closed ... for renovation（因整修關閉）。其他三個選項文章完全沒提到。閱讀題先看題目的關鍵字（Why closed），再回文章找同一句。",mean:"renovation (n.) 整修、翻新",use:"under renovation（整修中）/ renovate the office（動詞）",mem:"re-（再）+ nov（新）＝再變新 → 整修。公告類文章常見：closed for renovation / maintenance。"},
+{id:"b16",lv:1,f:2,cat:"代名詞關係詞",tp:"人事",q:"All employees are required to wear ____ identification badges.",o:["their","they","them","theirs"],zh:"所有員工都必須配戴識別證。",why:"空格後面是名詞 identification badges，前面需要所有格來修飾，選 their。they 是主格、them 是受格、theirs 是所有格代名詞（後面不能再接名詞）。",mean:"identification badge 識別證；be required to V 被要求做…",use:"wear a badge / be required to submit... / ID＝identification",mem:"代名詞題先看空格後面：有名詞 → 所有格（my, your, their）；沒名詞 → 看位置是主詞還是受詞。"},
+{id:"b17",lv:1,f:2,cat:"介系詞",tp:"人事",q:"Ms. Rivera is responsible ____ training new staff.",o:["for","of","to","with"],zh:"李維拉小姐負責訓練新進員工。",why:"be responsible for + 名詞／V-ing 是固定搭配，表示「負責…」。of、to、with 都不和 responsible 搭配表達這個意思。",mean:"responsible (adj.) 負責的；responsibility (n.) 責任",use:"be responsible for + N/V-ing / be in charge of（同義）",mem:"responsible for 一起背；in charge of 也一起背，兩個是多益同義替換常客。"},
+
+{id:"b18",lv:2,f:3,cat:"詞性",tp:"辦公室",q:"The new software will help employees work more ____.",o:["efficiently","efficient","efficiency","efficiencies"],zh:"新軟體會幫助員工更有效率地工作。",why:"空格修飾動詞 work（怎麼工作），要用副詞 efficiently。efficient 是形容詞、efficiency 是名詞。more 後面可接形容詞或副詞，關鍵是它修飾的是動詞。",mean:"efficiently (adv.) 有效率地",use:"work efficiently / run efficiently / energy-efficient（節能的）",mem:"修飾動詞 → 副詞（-ly）；修飾名詞 → 形容詞。詞性題是多益 Part 5 最常見的題型。"},
+{id:"b19",lv:2,f:3,cat:"連接詞",tp:"物流",q:"The shipment was delayed ____ bad weather.",o:["because of","because","although","despite"],zh:"貨物因為天候不佳而延誤。",why:"空格後面 bad weather 是名詞片語，不是句子，所以要用介系詞片語 because of。because、although 後面要接完整句子；despite 是「儘管」，語意相反。",mean:"because of + 名詞＝因為；because + 句子",use:"because of the rain / due to the rain（同義）/ owing to",mem:"看空格後面：有主詞＋動詞 → 連接詞；只有名詞 → 介系詞。這招可以解一大堆題。"},
+{id:"b20",lv:2,f:3,cat:"介系詞",tp:"報告",q:"The report must be submitted ____ Friday.",o:["by","until","since","during"],zh:"報告必須在星期五前提交。",why:"by 表示「在某時間點之前完成」，搭配一次性動作 submit。until 表示「持續到」，搭配持續動作（wait until Friday）；since 是「自從」；during 接一段期間。",mean:"submit (v.) 提交",use:"submit a report by + 期限 / submission (n.)",mem:"by＝期限（做完就好），until＝一直持續。問自己：動作是「完成一次」還是「持續」？"},
+{id:"b21",lv:2,f:3,cat:"單字",tp:"行程",q:"The company has decided to ____ the product launch until next month.",o:["postpone","advance","attend","confirm"],zh:"公司決定把產品發表延到下個月。",why:"until next month 表示往後延，選 postpone。advance 是提前；attend 是出席；confirm 是確認。",mean:"postpone (v.) 延期",use:"postpone A until/to + 時間 / put off（同義片語）",mem:"post-（之後）+ pone（放）＝放到之後 → 延期。同義替換：postpone = put off = delay。"},
+{id:"b22",lv:2,f:3,cat:"連接詞",tp:"辦公室",q:"____ the manager is on vacation, Ms. Park will lead the meeting.",o:["While","During","Because of","Despite"],zh:"經理休假期間，由朴小姐主持會議。",why:"空格後面是完整句子（the manager is on vacation），需要連接詞 While。During、Because of、Despite 都是介系詞，後面只能接名詞。",mean:"while (conj.) 當…的時候；在…期間",use:"while + 句子 / during + 名詞（during the vacation）",mem:"while 和 during 同義但詞性不同，是經典考點：while 接句子，during 接名詞。"},
+{id:"b23",lv:2,f:2,cat:"連接詞",tp:"辦公室",q:"Neither the manager ____ his assistant was available yesterday.",o:["nor","or","and","but"],zh:"經理和他的助理昨天都沒空。",why:"neither A nor B 是固定的對稱連接詞，意思是「A 和 B 都不」。or 搭配 either，and 搭配 both，but 搭配 not only。",mean:"neither A nor B 兩者都不",use:"either A or B / both A and B / not only A but (also) B",mem:"成對背：neither–nor、either–or、both–and。看到前半，就去找後半。"},
+{id:"b24",lv:2,f:2,cat:"詞性",tp:"不動產",q:"The new branch office is ____ located near the train station.",o:["conveniently","convenient","convenience","convene"],zh:"新分公司位置便利，就在火車站附近。",why:"空格修飾過去分詞 located（被設置在），要用副詞 conveniently。conveniently located 是房地產、飯店廣告的固定說法。",mean:"conveniently (adv.) 方便地",use:"conveniently located / at your convenience（在您方便時）",mem:"be ___ + p.p.（located、designed）中間的空格幾乎都是副詞。"},
+{id:"b25",lv:2,f:3,cat:"動詞形式",tp:"旅館",q:"Mr. Tanaka asked his assistant ____ the hotel reservation.",o:["to confirm","confirm","confirming","confirmed"],zh:"田中先生請助理確認飯店的預訂。",why:"ask + 人 + to V 是固定句型，意思是「請某人做某事」。其他形式都不符合這個句型。",mean:"confirm (v.) 確認；confirmation (n.)",use:"ask/tell/remind/encourage + 人 + to V",mem:"「請、叫、提醒、鼓勵」別人做事 → 人 + to V。一起背：ask, tell, remind, encourage, require。"},
+{id:"b26",lv:2,f:2,cat:"詞性",tp:"財務",q:"Sales figures for this quarter are ____ than expected.",o:["higher","high","highest","highly"],zh:"本季的銷售數字比預期還高。",why:"有 than 就是比較級，選 higher。high 是原級、highest 是最高級、highly 是副詞（非常地）。",mean:"sales figures 銷售數字；quarter 季度",use:"higher than expected / better than expected / lower than last year",mem:"看到 than → 比較級（-er / more）；看到 the ... of/in → 最高級。"},
+{id:"b27",lv:2,f:3,cat:"時態語態",tp:"辦公室",q:"The conference room ____ for tomorrow's training session.",o:["has been reserved","has reserved","reserves","reserving"],zh:"會議室已經為明天的訓練課程預訂好了。",why:"會議室不會自己去預訂，它是「被預訂」，所以用被動語態 has been reserved。has reserved、reserves 是主動；reserving 不能單獨當動詞。",mean:"被動語態 be + p.p.",use:"has been reserved / was postponed / will be delivered",mem:"先問：主詞是做動作的人，還是被處理的東西？東西（房間、文件、包裹）通常用被動。"},
+{id:"b28",lv:2,f:2,cat:"連接詞",tp:"零售",q:"Please keep your receipt ____ you need to return the item.",o:["in case","unless","even though","whereas"],zh:"請保留收據，以防你需要退貨。",why:"in case 是「以防萬一」，留收據是為了萬一要退貨，語意最合理。unless 是「除非」、even though 是「即使」、whereas 是「然而（對比）」。",mean:"in case + 句子 以防萬一",use:"in case of + 名詞（in case of fire）/ just in case",mem:"in case＝為了預防。收據、雨傘、備份檔案的句子，常出現 in case。"},
+{id:"b29",lv:2,f:2,cat:"動詞形式",tp:"採購",q:"The supplier promised ____ the materials by Thursday.",o:["to deliver","delivering","deliver","delivered"],zh:"供應商承諾在星期四前交付材料。",why:"promise 後面接 to V（答應去做未來的事）。promise 不接 V-ing。",mean:"supplier (n.) 供應商；deliver (v.) 交貨",use:"promise/plan/decide/agree/hope + to V",mem:"接 to V 的動詞多半有「還沒做、打算要做」的未來感：plan, decide, promise, agree, hope。"},
+{id:"b30",lv:2,f:2,cat:"詞性",tp:"客服",q:"Customer satisfaction has improved ____ since the new policy was introduced.",o:["significantly","significant","significance","signify"],zh:"新政策實施後，顧客滿意度大幅提升。",why:"修飾動詞 has improved（怎麼改善）用副詞 significantly。",mean:"significantly (adv.) 顯著地、大幅地",use:"increase/improve/decrease significantly / a significant increase（形容詞修飾名詞）",mem:"動詞 improve 後面空格 → 副詞；名詞 increase 前面空格 → 形容詞。"},
+{id:"b31",lv:2,f:3,cat:"代名詞關係詞",tp:"人事",q:"Employees ____ wish to attend the workshop should register by Friday.",o:["who","which","whose","whom"],zh:"想參加工作坊的員工應在星期五前報名。",why:"先行詞 Employees 是人，且空格在關係子句裡當主詞（___ wish），所以用 who。which 用於事物；whose 後面要接名詞；whom 是受格。",mean:"register (v.) 報名、登記",use:"people who... / register for a workshop / registration (n.)",mem:"人＋主詞位置 → who；人＋受詞位置 → whom；後面有名詞 → whose。"},
+{id:"b32",lv:2,f:2,cat:"單字",tp:"出版",q:"Ms. Kim's ____ to detail makes her an excellent editor.",o:["attention","attentive","attend","attentively"],zh:"金小姐對細節的注重讓她成為一位出色的編輯。",why:"所有格 Ms. Kim's 後面接名詞，attention to detail 是固定搭配（注重細節）。",mean:"attention to detail 注重細節",use:"pay attention to / attention to detail / attentive to（形容詞）",mem:"求職廣告常見：strong attention to detail。所有格 ’s 後面一定是名詞。"},
+{id:"b33",lv:2,f:2,cat:"閱讀理解",tp:"郵件",t:"Dear Mr. Lopez,\nThank you for your order #4521. Unfortunately, the blue office chairs you ordered are currently out of stock. We expect new inventory on June 12. Would you like us to ship the other items now and send the chairs later, or wait and ship everything together?\nAnna Wu, Customer Service",q:"What does Ms. Wu ask Mr. Lopez to decide?",o:["How to ship his order","Which color chairs to buy","Whether to cancel the order","When to pay the invoice"],zh:"吳小姐說藍色椅子缺貨，問對方要先寄其他商品、還是等到全部一起寄。",why:"最後一句問：先寄其他商品、晚點寄椅子，還是全部一起寄 → 決定「怎麼出貨」。文章沒有問顏色、取消或付款。",mean:"out of stock 缺貨；inventory 庫存",use:"be out of stock / in stock（有貨）/ ship items separately",mem:"郵件題的「要求對方做什麼」，答案多半在最後一兩句（Would you like... / Please...）。"},
+{id:"b34",lv:2,f:2,cat:"閱讀理解",tp:"公告",t:"MEMO\nStarting next month, all travel expense reports must be submitted through the new online system. Paper forms will no longer be accepted. A training session on the system will be held on April 2 in Room 5B.",q:"What is suggested about paper forms?",o:["They will soon stop being accepted.","They must be submitted to Room 5B.","They are needed for the training.","They will be replaced on April 2."],zh:"下個月起差旅費報告只能透過新線上系統提交，紙本表單不再受理。",why:"文中說 Starting next month ... Paper forms will no longer be accepted，代表很快就不收紙本。其他選項把文中的 Room 5B、April 2 搬來混淆，是常見陷阱。",mean:"no longer 不再；expense report 費用報告",use:"will no longer be accepted / submit through the system",mem:"suggested / implied 題要找「換句話說」：no longer accepted ≈ stop being accepted。"},
+{id:"b35",lv:2,f:2,cat:"單字",tp:"出差",q:"Ms. Grant will ____ the visiting clients during their stay in Taipei.",o:["accompany","accompany with","go along","follow up"],zh:"葛蘭特小姐將在客戶來台北期間陪同他們。",why:"accompany 是及物動詞，直接接人：accompany the clients。accompany with 是中式英文常見錯誤；go along 要加 with；follow up 是後續跟進。",mean:"accompany (v.) 陪同",use:"accompany sb / be accompanied by（由…陪同）",mem:"accompany 後面直接接人，不要加 with。中文「陪著」容易讓人多加介系詞。"},
+
+{id:"b36",lv:3,f:2,cat:"詞性",tp:"人事",q:"____ submitted after the deadline will not be considered.",o:["Applications","Applicants","Apply","Applied"],zh:"截止日後提交的申請將不予考慮。",why:"被「提交」的是申請書（applications），不是申請人（applicants）。這題同時考詞性（主詞要名詞）和語意（人 vs. 東西）。",mean:"application (n.) 申請（書）；applicant (n.) 申請人",use:"submit an application / job applicants / apply for a position",mem:"-ant / -ee / -er 多半是人（applicant, employee, employer）；-tion 是事物或行為。"},
+{id:"b37",lv:3,f:2,cat:"假設倒裝",tp:"物流",q:"Had the shipment arrived on time, we ____ the order last week.",o:["would have completed","will complete","had completed","would complete"],zh:"如果貨物準時送到，我們上週就完成訂單了。",why:"Had the shipment arrived 是 If the shipment had arrived 的倒裝，表示與過去事實相反，主要子句用 would have + p.p.。",mean:"與過去事實相反的假設語氣",use:"If S had p.p., S would have p.p. ＝ Had S p.p., S would have p.p.",mem:"句首看到 Had + 主詞 + p.p.，就是省略 if 的假設，後面配 would have p.p.。"},
+{id:"b38",lv:3,f:3,cat:"代名詞關係詞",tp:"財務",q:"The board approved the budget, ____ includes funding for two new positions.",o:["which","that","what","who"],zh:"董事會通過了預算，其中包含兩個新職位的經費。",why:"逗號後面的非限定關係子句只能用 which（指事物）。that 不能放在逗號後；what 不需要先行詞；who 指人。",mean:"budget (n.) 預算；funding (n.) 資金",use:"…, which + 動詞（補充說明前面的東西）",mem:"逗號 + 關係詞 → 不可用 that。事物用 which，人用 who。"},
+{id:"b39",lv:3,f:1,cat:"假設倒裝",tp:"專案",q:"Not only ____ the project finished on budget, but it was also completed early.",o:["was","did","it was","has"],zh:"這個專案不只在預算內完成，而且還提早完成。",why:"Not only 放句首要倒裝：be 動詞移到主詞前面 → Not only was the project finished...。did 要搭配原形動詞；it was 沒倒裝；has 搭配時態不對（後面是 was completed）。",mean:"倒裝句 Not only + 助動詞/be + 主詞",use:"Not only was it..., but it was also... / Never have I seen...",mem:"否定詞（Not only、Never、Rarely）放句首 → 像問句一樣倒裝。"},
+{id:"b40",lv:3,f:2,cat:"連接詞",tp:"行銷",q:"The team will launch the campaign ____ the client approves the final design.",o:["once","as soon","whereas","despite"],zh:"客戶一核准最終設計，團隊就會推出活動。",why:"once 當連接詞表示「一旦…就」，後面接句子。as soon 少了 as（as soon as 才對）；whereas 是對比；despite 是介系詞。",mean:"once (conj.) 一旦",use:"once + 現在式（表未來）/ as soon as / launch a campaign",mem:"時間連接詞（once, when, after, as soon as）後面用現在式代替未來式。"},
+{id:"b41",lv:3,f:2,cat:"代名詞關係詞",tp:"公告",q:"The office will be closed on Monday, ____ is a national holiday.",o:["which","what","it","when"],zh:"辦公室週一不上班，那天是國定假日。",why:"逗號後需要一個關係代名詞當「is」的主詞，指前面的 Monday，選 which。when 是關係副詞，後面要接完整句子（when we rest）；it 會造成兩個句子沒有連接詞；what 不能有先行詞。",mean:"national holiday 國定假日",use:"…, which is … / …, when + 完整句子",mem:"關係代名詞 vs 關係副詞：後面缺主詞或受詞 → which；後面句子完整 → when/where。"},
+{id:"b42",lv:3,f:2,cat:"詞性",tp:"設備",q:"The new printer is ____ faster than the old model.",o:["considerably","considerable","consider","consideration"],zh:"新印表機比舊型號快很多。",why:"修飾比較級 faster 要用副詞，considerably 意思是「相當地」。much、far、considerably 都能放在比較級前面加強語氣。",mean:"considerably (adv.) 相當地、大幅地",use:"considerably faster / much better / far more expensive",mem:"比較級前面的強調詞：much, far, considerably, significantly（不能用 very）。"},
+{id:"b43",lv:3,f:1,cat:"假設倒裝",tp:"安全",q:"It is essential that every visitor ____ in at the front desk.",o:["sign","signs","signed","signing"],zh:"每位訪客都必須在櫃檯登記。",why:"It is essential / important / necessary that + 主詞 + （should）原形動詞。should 被省略，所以即使主詞是單數，也用原形 sign。",mean:"sign in 簽到、登記",use:"It is essential that S (should) + V原形 / recommend that S + V原形",mem:"表「重要、建議、要求」的字（essential, require, suggest）+ that → 原形動詞。"},
+{id:"b44",lv:3,f:1,cat:"時態語態",tp:"設備",q:"The technician ____ the equipment by the time the inspector arrives.",o:["will have repaired","has repaired","repaired","repairs"],zh:"在檢查員到達之前，技師就會修好設備。",why:"by the time + 現在式（表未來），主要子句用未來完成式 will have + p.p.，表示「到那時已經完成」。",mean:"未來完成式 will have p.p.",use:"By the time S + 現在式, S will have p.p. / By next month, we will have hired...",mem:"by the time / by + 未來時間 → 未來完成式。by the time + 過去式 → 過去完成式 had p.p.。"},
+{id:"b45",lv:3,f:2,cat:"單字",tp:"財務",q:"The merger is expected to ____ significant savings for both companies.",o:["yield","consist","reside","comply"],zh:"這次合併預計將為兩家公司帶來可觀的節省。",why:"yield 意思是「產生（成果、利益）」，可直接接受詞 savings。consist 要接 of；reside 是居住；comply 要接 with，而且意思是遵守。",mean:"yield (v.) 產生、帶來",use:"yield results / yield profits / a high yield（高收益，名詞）",mem:"yield＝讓出、產出。農作物「收成」也是 yield，想像田地產出果實。"},
+{id:"b46",lv:3,f:2,cat:"單字",tp:"安全",q:"All new employees must ____ with the company's safety regulations.",o:["comply","obey","follow","respect"],zh:"所有新進員工都必須遵守公司安全規定。",why:"空格後面有 with，只有 comply 要搭配 with（comply with＝遵守）。obey、follow、respect 都是及物動詞，後面直接接受詞，不加 with。",mean:"comply with 遵守；compliance (n.) 合規",use:"comply with regulations / in compliance with the law",mem:"看介系詞反推動詞：with → comply；to → adhere；of → consist。"},
+{id:"b47",lv:3,f:2,cat:"介系詞",tp:"專案",q:"The proposal was rejected ____ its high cost.",o:["on account of","so that","in order to","even if"],zh:"這個提案因成本過高而被否決。",why:"空格後是名詞片語 its high cost，需要介系詞片語「因為」on account of。so that、even if 接句子；in order to 接原形動詞。",mean:"on account of = because of = due to",use:"on account of + N / owing to + N",mem:"「因為」家族：because of, due to, owing to, on account of，全部接名詞。"},
+{id:"b48",lv:3,f:2,cat:"閱讀理解",tp:"徵才",t:"POSITION AVAILABLE: Logistics Coordinator\nResponsibilities include tracking shipments, updating inventory records, and communicating with overseas suppliers. Applicants must have at least two years of experience. Fluency in Spanish is preferred but not required. Send your résumé to hr@greenline.example by March 15.",q:"Which qualification is preferred but NOT required?",o:["Fluency in Spanish","Two years of experience","A résumé sent by March 15","A degree in logistics"],zh:"物流協調員職缺：需兩年經驗，西班牙語流利為加分但非必要，3/15 前寄履歷。",why:"文章寫 Fluency in Spanish is preferred but not required（加分但非必要），所以答案是西班牙語。兩年經驗是 must（必要）；履歷期限是申請規定；物流學位文中根本沒提到。",mean:"preferred but not required 優先考慮但非必要",use:"required（必要）/ preferred（加分）/ a plus（加分）",mem:"徵才廣告必考 required vs preferred。看到 NOT 題，用刪去法逐一核對。"}
+];
+
+/* 每個選項的個別詳解，順序對應 o（o[0] 為正解） */
+const OX={
+b01:["Please 開頭的祈使句，後面接原形動詞，所以 review 正確。","reviews 是第三人稱單數現在式，要有主詞（He reviews...）才能用，祈使句沒有主詞。","reviewing 是 V-ing，不能直接當句子的主要動詞，前面要有 be 動詞。","reviewed 是過去式或過去分詞，祈使句是在要求對方「現在去做」，不能用過去式。"],
+b02:["attend + 活動（會議、訓練）＝出席、參加，後面直接接受詞，完全符合。","arrive 是不及物動詞，要寫 arrive at/in + 地點，而且意思是「抵達」，不是「參加」。","join in 偏口語，指加入正在進行的活動或遊戲；正式的「出席訓練」用 attend。","visit 是拜訪人或地點（visit a client、visit Taipei），不能用來表示參加課程。"],
+b03:["meet a deadline 是固定搭配，意思是「趕上截止期限」。","catch 是趕上交通工具（catch a bus）或抓住，不和 deadline 搭配。","reach up 是「往上伸手」，跟期限無關；就算用 reach 也不是慣用搭配。","arrive 是不及物動詞，後面不能直接接 the deadline。"],
+b04:["Monday morning 是特定某一天的早上，用 on。","in 用在月份、年份、季節，或一般的 in the morning；一旦加上星期幾就要改用 on。","at 用在時刻（at 9 a.m.、at noon），不能接星期幾。","by 是「在…之前」，句子是說會議「在星期一早上開始」，不是期限，語意不對。"],
+b05:["商品損壞，顧客要求「退款」，request a refund 是固定說法。","deadline 是截止期限，顧客不會「要求一個期限」來處理商品損壞。","agenda 是會議議程，與購物、客訴無關。","luggage 是行李，語意完全不合。"],
+b06:["Could 是助動詞，後面接原形動詞 send。","sending 是 V-ing，助動詞後面不能接 V-ing。","sent 是過去式／過去分詞，Could you 後面不能接過去式。","to send 是不定詞，could 後面直接接原形，不加 to（ought to 才要 to）。"],
+b07:["this morning 已經發生的事，用過去式 arrived。","arrives 是現在式，表示習慣或時刻表，不能描述今天早上已發生的事。","arriving 是 V-ing，前面沒有 be 動詞，不能當句子的主要動詞。","will arrive 是未來式，但 this morning 在敘述中指已經過去的時間。"],
+b08:["all 後面接可數名詞要用複數，guests 正確。","guest 是單數，all 後面不能接可數名詞單數。","guest 雖然有動詞用法，但 guesting 不能當名詞放在 all 後面。","guested 是動詞過去式，介系詞 to all 後面需要名詞。"],
+b09:["the ___ time 需要名詞來修飾 time，departure time（出發時間）是固定的複合名詞。","depart 是動詞，不能放在冠詞 the 和名詞 time 中間。","departed 當形容詞是「已離開的、已故的」，departed time 不是慣用說法。","departing 可當形容詞（departing flights），但「出發時間」的固定說法是 departure time。"],
+b10:["be 動詞 + highly + 形容詞，qualified（符合資格的）正確。","qualify 是動詞原形，不能放在 is highly 後面。","qualification 是名詞（資格），is highly qualification 不合文法。","qualifies 是第三人稱單數動詞，前面已經有動詞 is，不能再接一個動詞。"],
+b11:["a 10 percent discount on items＝商品打九折，最符合語意。","refund 是退款，指買了以後退錢，「本週所有商品可享 10% 退款」不合常理。","fee 是手續費、服務費，顧客「收到」手續費不合邏輯。","budget 是預算，是公司內部的錢，不是顧客能拿到的優惠。"],
+b12:["介系詞 for 後要接名詞，routine maintenance＝例行維護。","maintain 是動詞，不能放在形容詞 routine 後面當名詞用。","maintained 是過去式或過去分詞，不是名詞。","maintains 是第三人稱單數動詞，不是名詞。"],
+b13:["冠詞 a 後面接名詞，make a reservation＝預訂。","reserve 主要當動詞；當名詞是「儲備、保留」，不是訂房的「預訂」。","reserved 是過去分詞／形容詞（已預訂的），不能接在 a 後面單獨當名詞。","reserving 是 V-ing，make a reserving 不合文法。"],
+b14:["distribute A to B＝把 A 分發給 B，講義發給大家完全符合。","contribute 是貢獻、捐獻（contribute to + 對象），不是「發東西」。","attribute 是「把…歸因於」（attribute A to B），意思不對。","describe 是描述，describe the handouts to everyone 意思變成「向大家描述講義」。"],
+b15:["公告寫 closed ... for renovation，直接對應答案。","safety inspection（安全檢查）文章沒有提到。","holiday（假日）文章沒有提到，關閉原因是整修。","staff meeting（員工會議）文章沒有提到。"],
+b16:["空格後有名詞 badges，需要所有格 their 修飾。","they 是主格，只能當主詞，不能直接修飾名詞。","them 是受格，放在動詞或介系詞後面，不能修飾名詞。","theirs 是所有格代名詞＝their + 名詞，本身已包含名詞，後面不能再接 badges。"],
+b17:["be responsible for + 名詞／V-ing＝負責某事，固定搭配。","responsible of 不是正確搭配（中文「負責…的」容易讓人誤用 of）。","be responsible to + 人，是「對某人負責、向某人報告」，後面不接要做的事。","responsible with 不是表示「負責某項工作」的搭配。"],
+b18:["修飾動詞 work（怎麼工作）要用副詞 efficiently。","efficient 是形容詞，只能修飾名詞或放在 be 動詞後，不能修飾動詞 work。","efficiency 是名詞（效率），work more efficiency 不合文法。","efficiencies 是名詞複數，同樣不能修飾動詞。"],
+b19:["bad weather 是名詞片語，because of + 名詞正確。","because 是連接詞，後面要接完整句子（because the weather was bad）。","although 是「雖然」，是連接詞要接句子，而且語意相反。","despite 是「儘管」，雖然可接名詞，但「儘管天氣不好而延誤」語意矛盾。"],
+b20:["by + 時間＝在那之前完成，搭配一次性動作 submit。","until 表示動作持續到某時間，submit 是瞬間動作，不能「一直提交到星期五」。","since 是「自從」，搭配完成式，且是過去時間的起點。","during 接一段期間（during the week），Friday 是期限，用 by 才對。"],
+b21:["postpone ... until next month＝延到下個月，語意完全吻合。","advance 是提前，和 until next month（往後到下個月）方向相反。","attend 是出席，attend the launch until next month 不合邏輯。","confirm 是確認，「確認發表直到下個月」語意不通。"],
+b22:["while 是連接詞，後面接完整句子 the manager is on vacation。","during 是介系詞，後面只能接名詞（during his vacation），不能接句子。","because of 是介系詞片語，後面要接名詞，不能接句子。","despite 是介系詞，要接名詞，而且語意是「儘管」，不合。"],
+b23:["neither A nor B＝兩者都不，固定搭配。","or 要搭配 either（either A or B），不搭配 neither。","and 要搭配 both（both A and B）；而且動詞會用複數 were。","but 搭配 not only（not only A but also B），不搭配 neither。"],
+b24:["修飾過去分詞 located 要用副詞，conveniently located 是固定說法。","convenient 是形容詞，不能修飾分詞 located（不會說 convenient located）。","convenience 是名詞，放在 is 和 located 中間不合文法。","convene 是動詞「召開會議」，詞性與語意都不對。"],
+b25:["ask + 人 + to V＝請某人做某事，to confirm 正確。","confirm 是原形，ask 句型中間需要 to，不能直接接原形。","confirming 是 V-ing，ask sb V-ing 不是正確句型。","confirmed 是過去式，ask sb confirmed 不合文法。"],
+b26:["句中有 than，要用比較級 higher。","high 是原級，不能和 than 一起用。","highest 是最高級，要搭配 the 和比較範圍，不和 than 連用。","highly 是副詞（非常地），而且 are 後面要接形容詞，不能接副詞。"],
+b27:["會議室是「被預訂」，用被動語態 has been reserved。","has reserved 是主動，變成「會議室預訂了某物」，語意不通。","reserves 也是主動語態（會議室去預訂），且缺少受詞。","reserving 是 V-ing，前面沒有 be 動詞，不能當主要動詞。"],
+b28:["in case＝以防萬一，保留收據是為了萬一要退貨。","unless＝除非，「保留收據，除非你需要退貨」語意相反。","even though＝即使，「即使你需要退貨也要保留收據」不合邏輯。","whereas＝然而，用來對比兩件事，這裡沒有對比關係。"],
+b29:["promise + to V＝答應去做，to deliver 正確。","promise 不接 V-ing，promised delivering 不合文法。","deliver 是原形，promise 後面要有 to。","delivered 是過去式，前面已有動詞 promised，不能再接過去式。"],
+b30:["修飾動詞 has improved（改善的程度）要用副詞 significantly。","significant 是形容詞，只能修飾名詞（a significant change）。","significance 是名詞（重要性），不能修飾動詞。","signify 是動詞「表示、意味」，不能修飾另一個動詞。"],
+b31:["先行詞是人（Employees），空格當子句主詞，用 who。","which 只用於事物或動物，不能指人。","whose 是所有格，後面一定要接名詞（whose manager...）。","whom 是受格，但這裡空格是 wish 的主詞，要用主格 who。"],
+b32:["所有格 Ms. Kim's 後面要接名詞，attention to detail＝注重細節。","attentive 是形容詞，所有格後面需要名詞。","attend 是動詞，不能放在所有格後面當名詞。","attentively 是副詞，不能放在所有格後面當名詞。"],
+b33:["信中問：先寄其他商品、還是全部一起寄 → 決定出貨方式。","顏色已經確定是藍色，信中沒有請他選顏色。","信中沒有提到取消訂單，只問怎麼出貨。","信中沒有提到付款或請款單。"],
+b34:["Paper forms will no longer be accepted 且下個月開始 → 很快就不收紙本。","Room 5B 是訓練課程的地點，不是交紙本表單的地方。","訓練課程是教新線上系統，跟紙本表單無關。","April 2 是訓練日期，文章說的是「下個月起」停收紙本，不是 4 月 2 日被取代。"],
+b35:["accompany 是及物動詞，直接接人：accompany the clients。","accompany with 是常見錯誤，accompany 後面不需要 with。","go along 要接 with（go along with），而且常指「贊同」，正式場合不用來表示陪同客戶。","follow up 是「後續追蹤」（follow up on），不是陪同。"],
+b36:["被提交的是「申請書」applications，名詞當主詞正確。","applicants 是申請「人」，人不會被 submitted（提交）。","apply 是動詞，不能當句子的主詞。","applied 是過去式或分詞，不能單獨當主詞。"],
+b37:["Had + 主詞 + p.p. 是與過去相反的假設，主要子句用 would have + p.p.。","will complete 是未來式，不能用在與過去事實相反的假設。","had completed 是過去完成式，主要子句要有 would，不能直接用 had p.p.。","would complete 是與現在事實相反的用法，但 last week 是過去，要用 would have p.p.。"],
+b38:["逗號後的非限定關係子句、指事物，用 which。","that 不能放在逗號後面引導非限定子句。","what 本身已包含先行詞（＝the thing which），前面已有 the budget，不能再用 what。","who 只能指人，budget 是事物。"],
+b39:["Not only 放句首要倒裝，be 動詞 was 移到主詞前：Not only was the project finished...","did 要接原形動詞（did the project finish），但後面是 finished（被動 p.p.），不能搭配。","it was 沒有倒裝，而且多了一個主詞 it，句子結構錯誤。","has 會變成 has the project finished，但後半句用 was（過去式），時態不一致，且被動要 has been。"],
+b40:["once 當連接詞＝一旦…就，後接句子。","as soon 少了一個 as，正確是 as soon as。","whereas 表示對比（然而），兩件事沒有對比關係。","despite 是介系詞，後面不能接句子。"],
+b41:["逗號後需要關係代名詞當 is 的主詞，指 Monday，用 which。","what 不能有先行詞，前面已經有 Monday。","it 是代名詞不是連接詞，用 it 會變成兩個句子沒有連接（run-on sentence）。","when 是關係副詞，後面要接完整句子（when everyone rests），這裡缺主詞，不能用 when。"],
+b42:["修飾比較級 faster 用副詞 considerably（大幅地）。","considerable 是形容詞，不能修飾比較級副詞或形容詞。","consider 是動詞，放在 is 和 faster 中間不合文法。","consideration 是名詞，不能修飾比較級。"],
+b43:["It is essential that + 主詞 +（should）原形，用 sign。","signs 是一般第三人稱單數，但這種句型要用原形（should 被省略）。","signed 是過去式，不符合「要求、必要」句型。","signing 是 V-ing，不能當 that 子句的主要動詞。"],
+b44:["by the time + 現在式（表未來）→ 主要子句用未來完成式 will have repaired。","has repaired 是現在完成式，描述到現在為止，但檢查員是未來才到。","repaired 是過去式，與未來的時間點不搭配。","repairs 是現在式，無法表達「到那時已經完成」。"],
+b45:["yield significant savings＝帶來可觀的節省，及物用法正確。","consist 要接 of（consist of），且意思是「由…組成」。","reside 是居住（reside in），意思不對。","comply 要接 with，意思是「遵守」，不是「帶來」。"],
+b46:["空格後有 with，comply with＝遵守，正確。","obey 是及物動詞，直接接受詞（obey the rules），不加 with。","follow 也是及物動詞，follow the regulations 不加 with。","respect 是尊重，及物動詞，也不加 with，意思也不對。"],
+b47:["its high cost 是名詞片語，on account of + 名詞＝因為。","so that 是連接詞（以便），後面要接句子。","in order to 後面要接原形動詞（in order to save money）。","even if 是連接詞（即使），後面要接句子，語意也不對。"],
+b48:["文章寫 Fluency in Spanish is preferred but not required，正是答案。","兩年經驗是 must have（必要條件），不是加分項。","寄履歷的期限是申請規定，必須遵守，不是 preferred。","文中完全沒有提到物流學位，不能選。"]
+};
+BANK.forEach(q=>q.ox=OX[q.id]);
+/* ================= 出題引擎：用規則與詞庫組合出大量自編多益風格題，題號固定可重現 ================= */
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pk=(r,a)=>a[Math.floor(r()*a.length)];
+function pkN(r,a,n,ex){const out=[];const pool=a.filter(x=>!(ex||[]).includes(x));while(out.length<n&&pool.length){out.push(pool.splice(Math.floor(r()*pool.length),1)[0])}return out}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ---------- 1. 單字（多益常考詞，依主題） ---------- */
+/* [單字, 詞性, 中文, 難度, 搭配, [[例句, 中文]...], 記法, 不可當干擾項的字] */
+const VOC={
+"辦公室":[
+["agenda","n","議程",1,"meeting agenda / the first item on the agenda",[["Please review the meeting ____ before Monday.","請在星期一前看過會議議程。"],["The first item on the ____ is next year's budget.","議程上的第一項是明年的預算。"]],"a-gend-a：要「做」的事情清單 → 議程。"],
+["deadline","n","截止期限",1,"meet / miss / extend a deadline",[["We worked late to meet the ____.","我們加班趕上截止期限。"],["The ____ for applications has been extended to May 30.","申請截止日已延長到 5 月 30 日。"]],"dead（死）+ line（線）：過了這條線就「死」了 → 截止期限。"],
+["colleague","n","同事",1,"a colleague of mine / work with colleagues",[["I asked a ____ to proofread my report.","我請一位同事幫我校對報告。"]],"col-（一起）+ league（聯盟）→ 一起工作的人。"],
+["supervisor","n","主管",1,"report to a supervisor",[["Please ask your ____ to sign the form.","請你的主管在表格上簽名。"]],"super（在上面）+ vis（看）→ 從上面看著你的人。"],
+["memo","n","備忘錄",1,"send a memo / an internal memo",[["The manager sent a ____ about the new dress code.","經理發了一份關於新服裝規定的備忘錄。"]],"memo 來自 memory（記憶）：幫大家記住的公告。"],
+["schedule","v","安排（時間）",1,"schedule a meeting / be scheduled for + 時間",[["Let's ____ a meeting for Thursday afternoon.","我們把會議安排在星期四下午吧。"]],"be scheduled for Monday ＝ 安排在星期一，多益超常見。"],
+["postpone","v","延期",1,"postpone A until B / put off",[["Because of the storm, we had to ____ the conference.","因為暴風雨，我們必須延後研討會。"]],"post-（之後）+ pone（放）→ 放到之後。","",["delay"]],
+["attend","v","出席",1,"attend a meeting / attend a conference",[["More than 200 people will ____ the seminar.","將有超過兩百人出席研討會。"]],"attend 後面直接接活動，不加 to。名詞 attendance、attendee。"],
+["distribute","v","分發",1,"distribute A to B",[["Please ____ these handouts to all participants.","請把這些講義發給所有參加者。"]],"dis-（分開）+ tribute（給）→ 分開發出去。"],
+["remind","v","提醒",1,"remind sb to V / remind sb of sth",[["Please ____ everyone to bring their ID cards.","請提醒大家帶識別證。"]],"re-（再）+ mind（心思）→ 讓人再想起來。"],
+["submit","v","提交",1,"submit a report / submit an application",[["All employees must ____ their timesheets by Friday.","所有員工都必須在星期五前提交工時表。"]],"sub-（在下）+ mit（送）→ 往上級送出去。名詞 submission。"],
+["approve","v","核准",2,"approve a request / approve of",[["The director has to ____ all travel requests.","所有出差申請都必須經過處長核准。"]],"a-prove：證明（prove）可以 → 核准。名詞 approval。"],
+["revise","v","修改",2,"revise a draft / revised schedule",[["Could you ____ the proposal based on the client's comments?","你可以依照客戶的意見修改提案嗎？"]],"re-（再）+ vise（看）→ 再看一次並改。"],
+["urgent","adj","緊急的",1,"an urgent matter / urgently",[["This is an ____ matter, so please reply today.","這是緊急的事，請今天回覆。"]],"urge（催促）→ urgent 被催著要處理的。"],
+["confidential","adj","機密的",2,"confidential documents / keep ... confidential",[["These documents are ____ and must not be shared with anyone outside the company.","這些文件是機密，不得與公司外的人分享。"]],"con-fid（信任）：只給信任的人看 → 機密的。"],
+["mandatory","adj","強制的",2,"mandatory training / be mandatory for",[["Attendance at the safety training is ____ for all staff.","所有員工都必須參加安全訓練。"]],"mand（命令）→ 被命令的 → 強制的。同義：compulsory、required。"]],
+"人事":[
+["applicant","n","應徵者",1,"job applicant / qualified applicants",[["Each ____ must submit a résumé and two references.","每位應徵者都必須提交履歷和兩份推薦信。"]],"apply + -ant（人）→ 申請的人。"],
+["résumé","n","履歷",1,"submit a résumé / attach your résumé",[["Please attach your ____ to the application form.","請把履歷附在申請表上。"]],"résumé 也常寫成 resume，CV 是英式同義字。"],
+["promotion","n","升遷",2,"get a promotion / be promoted to",[["After five years with the company, Ms. Diaz received a ____ to manager.","迪亞茲小姐在公司五年後升任經理。"]],"pro-（向前）+ mot（移動）→ 往前移 → 升遷（行銷裡也指促銷）。"],
+["recruit","v","招募",2,"recruit new staff / recruitment",[["The company plans to ____ ten new engineers this year.","公司今年計畫招募十位新工程師。"]],"recruit 原本是徵兵，現在指招募員工。","",["hire"]],
+["resign","v","辭職",2,"resign from a position",[["Mr. Hale decided to ____ from his position to start his own business.","海爾先生決定辭職，自己創業。"]],"re-sign：把簽名收回 → 辭職。名詞 resignation。"],
+["retire","v","退休",1,"retire from / retirement",[["Our CEO will ____ at the end of the year after 30 years of service.","我們的執行長服務三十年後將在年底退休。"]],"re-（往後）+ tire（拉）→ 退下來。"],
+["experienced","adj","有經驗的",1,"an experienced accountant / be experienced in",[["We are looking for an ____ accountant with at least five years in the field.","我們在找至少有五年資歷的有經驗會計師。"]],"experience（經驗）+ -d → 有經驗的。"],
+["eligible","adj","有資格的",2,"be eligible for / be eligible to V",[["Full-time employees are ____ for paid vacation after six months.","全職員工滿六個月後有資格享有帶薪假。"]],"e-lig（選出）→ 被選得上的 → 有資格的。"],
+["orientation","n","新人訓練",2,"new employee orientation",[["New staff must attend an ____ session on their first day.","新進員工第一天必須參加新人訓練。"]],"orient（定方向）→ 讓新人找到方向。"],
+["reference","n","推薦信；推薦人",2,"provide a reference / letter of reference",[["Please provide a ____ from your previous employer.","請提供前雇主的推薦信。"]],"refer（提及）→ 會提到你的人或信。"],
+["salary","n","薪水",1,"annual salary / salary increase",[["The ____ for this position depends on experience.","這個職位的薪水依經驗而定。"]],"salary 源自 salt（鹽），古時候用鹽當薪水。"],
+["evaluate","v","評估",2,"evaluate performance / evaluation",[["Managers ____ employee performance twice a year.","主管每年評估員工表現兩次。"]],"e-value：找出價值（value）→ 評估。"]],
+"採購客服":[
+["receipt","n","收據",1,"keep the receipt / proof of purchase",[["Keep your ____ in case you need to return the item.","保留收據，以防需要退貨。"]],"receive（收到）→ receipt 收到錢的證明。p 不發音。"],
+["warranty","n","保固",2,"under warranty / a two-year warranty",[["The laptop comes with a two-year ____.","這台筆電附兩年保固。"]],"warrant（保證）→ warranty 保固。"],
+["complaint","n","抱怨；客訴",1,"file a complaint / handle complaints",[["The hotel received a ____ about the noise from the construction.","飯店接到一則關於施工噪音的客訴。"]],"complain（抱怨，動詞）→ complaint（名詞）。"],
+["inquiry","n","詢問",2,"make an inquiry / in response to your inquiry",[["Thank you for your ____ about our catering services.","感謝您詢問我們的外燴服務。"]],"inquire（詢問）的名詞。也拼作 enquiry。"],
+["replacement","n","替換品",2,"send a replacement / free replacement",[["If the item arrives damaged, we will send a ____ free of charge.","如果商品送到時損壞，我們會免費寄送替換品。"]],"re-place：放回一個新的 → 替換品。"],
+["quote","n","報價",2,"a price quote / request a quote",[["Please send us a price ____ for 500 units.","請寄給我們五百件的報價。"]],"quote 也有「引用」的意思，商務上常指報價單。"],
+["purchase","v","購買",1,"purchase tickets / make a purchase",[["You can ____ tickets online or at the box office.","你可以在網路上或售票處購買門票。"]],"purchase 是正式版的 buy。","",["order"]],
+["refund","n","退款",1,"a full refund / request a refund",[["The customer asked for a full ____ because the item never arrived.","商品一直沒送到，顧客要求全額退款。"]],"re-（回）+ fund（錢）→ 錢退回。"],
+["discount","n","折扣",1,"offer a discount / at a discount",[["Members receive a 15 percent ____ on all purchases.","會員購物享有 85 折優惠。"]],"dis-（減）+ count（算）→ 少算錢。15% discount ＝ 85 折。"],
+["satisfied","adj","滿意的",1,"be satisfied with",[["We hope you are ____ with our service.","希望您對我們的服務感到滿意。"]],"satisfied 描述人的感覺；satisfactory 描述事情「令人滿意的」。"],
+["defective","adj","有瑕疵的",2,"defective products / a defective part",[["Please return any ____ products within 30 days for a full refund.","有瑕疵的商品請在 30 天內退回，可全額退款。"]],"defect（缺陷）→ defective 有缺陷的。"],
+["affordable","adj","實惠的",2,"affordable prices / affordable housing",[["At only $199, the new model is more ____ than the previous one.","新型號只要 199 美元，比上一款更實惠。"]],"afford（負擔得起）+ -able → 負擔得起的。"]],
+"物流":[
+["shipment","n","貨物；運送",1,"a shipment of / track a shipment",[["The ____ of steel will arrive at the port on Monday.","這批鋼材會在星期一抵達港口。"]],"ship（運送）+ -ment → 運送的東西。"],
+["inventory","n","庫存",2,"check inventory / take inventory",[["We need to check the ____ before ordering more paper.","再訂紙之前要先確認庫存。"]],"invent（找到）→ 盤點找到的東西 → 庫存。同義：stock。"],
+["warehouse","n","倉庫",1,"warehouse staff / store in a warehouse",[["All products are stored in our ____ near the airport.","所有產品都存放在機場附近的倉庫。"]],"ware（貨物）+ house（房子）→ 放貨的房子。"],
+["supplier","n","供應商",1,"a reliable supplier / contact the supplier",[["We are looking for a new ____ of packaging materials.","我們在找新的包裝材料供應商。"]],"supply（供應）+ -er（人或公司）。"],
+["deliver","v","運送",1,"deliver an order / delivery",[["We can ____ your order within two business days.","我們可以在兩個工作天內送達您的訂單。"]],"deliver 還有「發表」的意思：deliver a speech。"],
+["track","v","追蹤",1,"track a package / tracking number",[["You can ____ your package online with this number.","你可以用這個號碼在線上追蹤包裹。"]],"track 是軌跡 → 追著軌跡走。"],
+["fragile","adj","易碎的",2,"fragile items / handle with care",[["Please handle this box carefully because the contents are ____.","內容物易碎，請小心處理這個箱子。"]],"frag（破碎）→ fragment 碎片、fragile 易碎。"],
+["estimated","adj","預估的",2,"estimated delivery date / estimated cost",[["The ____ delivery date is May 10.","預估送達日是 5 月 10 日。"]],"estimate（估計）的形容詞形式。"]],
+"旅遊":[
+["itinerary","n","行程表",2,"travel itinerary",[["Your travel ____ has been sent to your e-mail address.","你的行程表已寄到你的電子信箱。"]],"iter（走）→ 走的路線 → 行程表。"],
+["accommodation","n","住宿",2,"arrange accommodation",[["The registration fee includes meals and ____.","報名費包含餐點和住宿。"]],"accommodate（容納）→ 容納你的地方 → 住宿。"],
+["reservation","n","預訂",1,"make / cancel a reservation",[["I'd like to cancel my ____ for Friday night.","我想取消星期五晚上的預訂。"]],"reserve（保留）→ 先幫你保留 → 預訂。"],
+["departure","n","出發",1,"departure time / departure gate",[["Please arrive at the gate 30 minutes before ____.","請在出發前三十分鐘到登機門。"]],"depart（離開）→ departure。相反：arrival。"],
+["destination","n","目的地",1,"a popular destination / final destination",[["Kyoto is a popular ____ for tourists from around the world.","京都是世界各地遊客的熱門目的地。"]],"destine（注定）→ 注定要去的地方。"],
+["luggage","n","行李",1,"carry-on luggage / baggage",[["Each passenger may bring one piece of carry-on ____.","每位乘客可攜帶一件隨身行李。"]],"luggage 是不可數名詞：a piece of luggage。"],
+["board","v","登機；上車",1,"board a plane / boarding pass",[["Passengers may now ____ the plane through Gate 12.","乘客現在可從 12 號登機門登機。"]],"boarding pass ＝ 登機證，常一起考。"],
+["reimburse","v","報銷；補償",3,"reimburse sb for expenses",[["The company will ____ employees for their travel expenses.","公司會補償員工的差旅費。"]],"re-（回）+ im-（進）+ burse（錢包）→ 錢放回你的錢包。"],
+["complimentary","adj","免費贈送的",3,"complimentary breakfast / complimentary tickets",[["All guests receive a ____ breakfast during their stay.","所有房客住宿期間都享有免費早餐。"]],"不要和 complementary（互補的）搞混：免費的是 compliment-ary。"],
+["spacious","adj","寬敞的",2,"a spacious room / spacious office",[["The hotel rooms are ____ and have a view of the ocean.","飯店房間寬敞，還能看到海景。"]],"space（空間）→ spacious 空間大的。"]],
+"財務":[
+["budget","n","預算",1,"within budget / over budget",[["The project was completed on time and within ____.","專案準時且在預算內完成。"]],"within budget（在預算內）、over budget（超支）。"],
+["revenue","n","營收",2,"annual revenue / increase revenue",[["The company's ____ increased by 12 percent last year.","公司去年營收成長 12%。"]],"re-（回）+ venue（來）→ 回來的錢 → 營收。"],
+["expense","n","費用；支出",1,"travel expenses / at one's own expense",[["Rent is our largest monthly ____.","房租是我們每月最大的支出。"]],"expend（花費）→ expense。形容詞 expensive。"],
+["profit","n","利潤",1,"make a profit / profitable",[["The store made a large ____ during the holiday season.","商店在假期季節賺了很多利潤。"]],"profit 反義：loss（虧損）。"],
+["estimate","n","估價",2,"a cost estimate / rough estimate",[["The contractor gave us an ____ of $5,000 for the repairs.","承包商給我們五千美元的維修估價。"]],"estimate 也能當動詞（估計），名詞重音在前。","",["quote"]],
+["invest","v","投資",2,"invest in / investment",[["The firm plans to ____ heavily in new technology.","公司計畫大量投資新技術。"]],"invest 後面接 in：invest in + 東西。"],
+["fiscal","adj","會計年度的；財政的",3,"fiscal year / fiscal policy",[["Sales rose sharply in the last ____ year.","上個會計年度銷售大幅上升。"]],"fiscal year ＝ 會計年度，多益財報類必考。"],
+["audit","n","稽核",3,"an external audit / auditor",[["An external ____ of the accounts will take place next month.","下個月將對帳目進行外部稽核。"]],"aud（聽）→ 古時候查帳是「唸給人聽」。"],
+["reduce","v","減少",1,"reduce costs / reduction",[["We must ____ costs to stay competitive.","我們必須降低成本以保持競爭力。"]],"re-（往回）+ duce（引導）→ 往回拉 → 減少。"]],
+"設施":[
+["maintenance","n","維護",1,"routine maintenance",[["The building will be closed for ____ on Sunday.","大樓星期天因維護而關閉。"]],"maintain → maintenance，注意拼字變化。","",["renovation"]],
+["renovation","n","整修",2,"under renovation",[["The lobby will be under ____ until next month.","大廳整修到下個月。"]],"re-nov（再變新）→ 整修。"],
+["install","v","安裝",1,"install software / installation",[["Technicians will ____ new air conditioners this weekend.","技術人員這週末會安裝新冷氣。"]],"in（進去）+ stall（放）→ 放進去 → 安裝。"],
+["equipment","n","設備",1,"safety equipment / office equipment",[["Protective ____ must be worn in the factory at all times.","在工廠內必須一直穿戴防護裝備。"]],"equipment 是不可數名詞，不加 s。"],
+["facility","n","設施",2,"sports facility / facilities",[["The new sports ____ will open to the public in June.","新運動設施將在六月對外開放。"]],"facil（容易）→ 讓事情變容易的地方。"],
+["malfunction","v","故障",3,"equipment malfunction",[["If the printer starts to ____, please call the help desk.","如果印表機開始故障，請打給技術支援。"]],"mal-（壞）+ function（運作）→ 運作不正常。"],
+["inspect","v","檢查",2,"inspect a factory / inspection",[["Government officials will ____ the factory next Tuesday.","政府官員下星期二會來檢查工廠。"]],"in（往內）+ spect（看）→ 往裡面看 → 檢查。"],
+["temporarily","adv","暫時地",2,"temporarily closed / temporarily unavailable",[["The website will be ____ unavailable during the upgrade.","升級期間網站將暫時無法使用。"]],"tempor（時間）→ 只有一段時間的。","",["currently"]]],
+"行銷":[
+["advertise","v","宣傳",1,"advertise a product / advertisement",[["We plan to ____ the sale on social media.","我們計畫在社群媒體上宣傳特賣。"]],"ad 就是 advertisement 的縮寫。","",["promote"]],
+["launch","v","推出",2,"launch a product / product launch",[["The company will ____ its new smartphone in September.","公司將在九月推出新手機。"]],"launch 原本是發射火箭 → 新產品「發射」上市。"],
+["campaign","n","（宣傳）活動",2,"advertising campaign / marketing campaign",[["The advertising ____ attracted many new customers.","這次廣告活動吸引了許多新客戶。"]],"campaign 也指選舉活動。","",["promotion"]],
+["survey","n","問卷調查",1,"conduct a survey / customer survey",[["Please take a few minutes to complete our customer ____.","請花幾分鐘填寫我們的顧客問卷。"]],"sur（在上）+ vey（看）→ 全面看一遍 → 調查。"],
+["competitor","n","競爭對手",2,"main competitor / competition",[["Our prices are lower than those of our main ____.","我們的價格比主要競爭對手低。"]],"compete（競爭）+ -or（人或公司）。"],
+["innovative","adj","創新的",2,"innovative design / innovation",[["The firm won an award for its ____ product designs.","這家公司以創新的產品設計得獎。"]],"in + nov（新）→ 創新的。"],
+["demand","n","需求",2,"demand for / in high demand",[["There is a growing ____ for electric cars.","對電動車的需求日益增加。"]],"demand for + 東西；supply and demand 供需。"],
+["exceed","v","超過",3,"exceed expectations / exceed the limit",[["We expect this year's sales to ____ last year's record.","我們預期今年的銷售會超越去年的紀錄。"]],"ex（出去）+ ceed（走）→ 走出界線 → 超過。"],
+["expand","v","擴展",2,"expand into / expansion",[["The bakery plans to ____ into three new cities next year.","烘焙坊計畫明年擴展到三個新城市。"]],"ex（向外）+ pand（展開）→ 向外展開。"]],
+"進階":[
+["comply","v","遵守",3,"comply with regulations / compliance",[["All vehicles must ____ with the new safety standards.","所有車輛都必須遵守新的安全標準。"]],"comply 後面一定接 with。"],
+["implement","v","實施",3,"implement a plan / implementation",[["The city will ____ the new recycling program next year.","市政府明年將實施新的回收計畫。"]],"implement 原意是工具 → 把計畫變成實際工具 → 實施。"],
+["allocate","v","分配",3,"allocate funds / allocate resources",[["The board agreed to ____ more funds to research.","董事會同意分配更多資金給研究。"]],"al- + loc（地方）→ 放到各個地方 → 分配。"],
+["anticipate","v","預期",3,"anticipate a large turnout",[["We ____ a large turnout at this year's festival.","我們預期今年的節慶會有很多人參加。"]],"anti（之前）+ cip（拿）→ 先拿到 → 預料到。"],
+["adjacent","adj","鄰近的",3,"adjacent to",[["The parking lot is ____ to the main building.","停車場緊鄰主建築。"]],"adjacent to ＝ next to，後面接 to。"],
+["tentative","adj","暫定的",3,"a tentative schedule / tentatively",[["The meeting date is ____ and may change.","會議日期是暫定的，可能會變動。"]],"tent（試）→ 試探性的 → 暫定的。"],
+["substantial","adj","大量的；可觀的",3,"a substantial increase / substantially",[["The company made a ____ investment in new software.","公司在新軟體上投入可觀的資金。"]],"substance（實質）→ 很有分量的。"],
+["preliminary","adj","初步的",3,"preliminary results / preliminary report",[["The ____ results of the study will be released next week.","研究的初步結果下週公布。"]],"pre（之前）+ limin（門檻）→ 進門前的 → 初步的。"],
+["consecutive","adj","連續的",3,"for three consecutive years",[["Sales have grown for five ____ years.","銷售已連續五年成長。"]],"con + secu（跟隨）→ 一個接一個。"],
+["discontinue","v","停產；停止",3,"discontinue a product / discontinued items",[["The manufacturer will ____ this model next year.","製造商明年將停產這款型號。"]],"dis（不）+ continue（繼續）→ 不再繼續。"],
+["streamline","v","簡化（流程）",3,"streamline a process",[["The new software will help us ____ the ordering process.","新軟體將幫助我們簡化訂購流程。"]],"stream（水流）+ line（線）→ 像水流一樣順暢。"],
+["incentive","n","獎勵；誘因",3,"offer incentives / financial incentive",[["The company offers bonuses as an ____ for high performance.","公司提供獎金作為高績效的獎勵。"]],"incentive 是「讓人想去做的理由」。"],
+["proficiency","n","熟練；精通",3,"proficiency in English",[["Applicants must demonstrate ____ in English and Spanish.","應徵者必須證明精通英語和西班牙語。"]],"proficient（熟練的）→ proficiency。"],
+["reluctant","adj","不情願的",3,"be reluctant to V",[["Many customers are ____ to pay extra for delivery.","許多顧客不願意多付運費。"]],"be reluctant to V ＝ 不太想做。"],
+["promptly","adv","迅速地；準時地",2,"promptly at 9 / respond promptly",[["The meeting will begin ____ at 9 a.m., so please don't be late.","會議將在上午九點準時開始，請不要遲到。"]],"prompt（迅速的）+ -ly。promptly at + 時間 ＝ 準時在。","",["approximately","currently"]],
+["approximately","adv","大約",2,"approximately two hours",[["The guided tour lasts ____ two hours.","導覽大約兩小時。"]],"approximately ＝ about ＝ around，多益同義替換常見。"],
+["frequently","adv","經常",2,"frequently asked questions (FAQ)",[["These questions are ____ asked by new users, so we put them on our FAQ page.","這些問題常被新使用者問到，所以我們放在常見問題頁面。"]],"FAQ ＝ frequently asked questions。","",["currently","recently"]],
+["immediately","adv","立即",1,"respond immediately / immediately after",[["Please report any safety problems to your supervisor ____.","任何安全問題請立即向主管報告。"]],"im-（不）+ mediate（中間）→ 中間沒有間隔 → 立即。","",["promptly","currently","shortly"]],
+["regularly","adv","定期地",2,"regularly checked / on a regular basis",[["The fire alarms are ____ tested by our technicians.","火災警報器由我們的技術人員定期測試。"]],"regular（規律的）+ -ly。","",["frequently","currently"]],
+["shortly","adv","不久；很快",2,"shortly after / will arrive shortly",[["The train to Taichung will arrive ____, so please stand behind the yellow line.","往台中的火車即將進站，請站在黃線後方。"]],"short（短）→ 很短的時間內。shortly after ＝ 不久之後。","",["immediately","promptly"]],
+["separately","adv","分開地",2,"sold separately / pay separately",[["Batteries are not included and must be purchased ____.","不含電池，必須另外購買。"]],"separate（分開的）+ -ly。sold separately 是商品說明常見用語。"],
+["currently","adv","目前",1,"currently available / currently open",[["The position is ____ open, and we are accepting applications.","這個職位目前開缺中，正在接受申請。"]],"current（現在的）+ -ly。","",["temporarily"]]]
+};
+const NOX={launch:["purchase","install","deliver","advertise"],deliver:["approve","revise","evaluate","purchase"],track:["purchase","inspect"],install:["deliver","inspect","evaluate","purchase"],inspect:["evaluate","approve"],evaluate:["inspect","approve","revise"],approve:["evaluate","revise","submit"],revise:["evaluate","implement","inspect","approve"],reduce:["allocate"],implement:["launch","approve","expand","evaluate"],discontinue:["launch","purchase","advertise","install"],streamline:["revise","evaluate","approve","install","implement"],distribute:["deliver","submit"],submit:["deliver","approve"],"résumé":["receipt","quote","estimate","itinerary","reference"],complaint:["memo","survey","reference","inquiry"],inquiry:["survey","complaint"],quote:["estimate"],replacement:["shipment","warranty","refund"],inventory:["budget","receipt"],warehouse:["facility"],itinerary:["expense","reservation","receipt"],revenue:["salary","inventory","profit"],competitor:["supplier"],memo:["survey"],reference:["receipt","quote","estimate"],affordable:["innovative","spacious","substantial"],estimated:["tentative","preliminary"],tentative:["estimated","preliminary"],preliminary:["estimated","tentative"],spacious:["affordable"]};
+const VLIST=[];Object.entries(VOC).forEach(([tp,arr])=>arr.forEach(e=>VLIST.push({w:e[0],pos:e[1],z:e[2],lv:e[3],col:e[4],ex:e[5],mem:e[6],no:(e[8]||[]).concat(NOX[e[0]]||[]),tp})));
+const POSZ={n:"名詞",v:"動詞",adj:"形容詞",adv:"副詞"};
+function genVocab(r){
+  const e=pk(r,VLIST),k=Math.floor(r()*e.ex.length),[sen,zh]=e.ex[k];
+  const others=VLIST.filter(x=>x.pos===e.pos&&x.w!==e.w&&x.tp!==e.tp&&!e.no.includes(x.w));
+  let ds=pkN(r,others,3);if(ds.length<3)ds=ds.concat(pkN(r,VLIST.filter(x=>x.pos===e.pos&&x.w!==e.w&&!e.no.includes(x.w)&&!ds.includes(x)),3-ds.length));
+  const ox=[`${e.w}（${e.z}）放進去意思是「${zh.replace(/。$/,"")}」，語意通順。常見搭配：${e.col}。`].concat(ds.map(d=>`${d.w} 意思是「${d.z}」，放進這個句子語意不通。（四個選項都是${POSZ[e.pos]}，這題考的是字義，要靠上下文判斷。）`));
+  return {lv:e.lv,f:e.lv===3?1:2,cat:"單字",tp:e.tp,q:sen,o:[e.w].concat(ds.map(d=>d.w)),zh,
+    why:`四個選項詞性相同，要看句子意思。這句在說「${zh.replace(/。$/,"")}」，只有 ${e.w}（${e.z}）語意正確。`,
+    mean:`${e.w} (${e.pos}.) ${e.z}`,use:e.col,mem:e.mem,ox,key:e.w};
+}
+
+/* ---------- 2. 詞性（同一字族，選對詞性） ---------- */
+/* a 形容詞, d 副詞, n 名詞, x 第四個字（xp 詞性）；A 副詞句型編號, B 形容詞修飾的名詞, C 名詞句型的物件, D 副詞修飾分詞或比較級 */
+const FAM=[
+{a:"efficient",d:"efficiently",n:"efficiency",x:"efficiencies",xp:"n",az:"有效率的",dz:"有效率地",nz:"效率",A:[1,2,3],B:["service","服務"],C:["system","系統"]},
+{a:"successful",d:"successfully",n:"success",x:"succeed",xp:"v",az:"成功的",dz:"成功地",nz:"成功",A:[1],B:["products","產品"]},
+{a:"creative",d:"creatively",n:"creativity",x:"create",xp:"v",az:"有創意的",dz:"有創意地",nz:"創意",A:[1],B:["designs","設計"],C:["logo","標誌"],D:2},
+{a:"competitive",d:"competitively",n:"competition",x:"compete",xp:"v",az:"有競爭力的",dz:"有競爭力地",nz:"競爭",B:["prices","價格"]},
+{a:"reliable",d:"reliably",n:"reliability",x:"rely",xp:"v",az:"可靠的",dz:"可靠地",nz:"可靠性",A:[3],B:["delivery service","配送服務"],C:["printer","印表機"]},
+{a:"productive",d:"productively",n:"productivity",x:"produce",xp:"v",az:"有生產力的",dz:"有生產力地",nz:"生產力",B:["workforce","員工團隊"],C:["team","團隊"]},
+{a:"considerable",d:"considerably",n:"consideration",x:"consider",xp:"v",az:"相當大的",dz:"相當多地",nz:"考慮",D:1},
+{a:"significant",d:"significantly",n:"significance",x:"signify",xp:"v",az:"顯著的",dz:"大幅地",nz:"重要性",D:1},
+{a:"extensive",d:"extensively",n:"extension",x:"extend",xp:"v",az:"廣泛的",dz:"廣泛地",nz:"延伸",B:["product range","產品系列"],D:3},
+{a:"effective",d:"effectively",n:"effectiveness",x:"effect",xp:"n",az:"有效的",dz:"有效地",nz:"效果",A:[1,2],B:["advertising","廣告"],C:["strategy","策略"]},
+{a:"professional",d:"professionally",n:"professionalism",x:"profession",xp:"n",az:"專業的",dz:"專業地",nz:"專業精神",A:[2],B:["staff","員工"],C:["staff","員工"],D:2},
+{a:"careful",d:"carefully",n:"carefulness",x:"care",xp:"n/v",az:"仔細的",dz:"仔細地",nz:"謹慎",A:[1,2],B:["planning","規劃"],D:3},
+{a:"responsive",d:"responsively",n:"response",x:"respond",xp:"v",az:"反應迅速的",dz:"迅速回應地",nz:"回應",B:["customer support","客服"]},
+{a:"flexible",d:"flexibly",n:"flexibility",x:"flex",xp:"v",az:"彈性的",dz:"有彈性地",nz:"彈性",B:["working hours","工作時間"],C:["schedule","排班制度"]},
+{a:"convenient",d:"conveniently",n:"convenience",x:"conveniences",xp:"n",az:"便利的",dz:"便利地",nz:"便利",B:["location","地點"],C:["location","地點"]},
+{a:"consistent",d:"consistently",n:"consistency",x:"consist",xp:"v",az:"穩定一致的",dz:"一致地",nz:"一致性",A:[3],B:["quality","品質"]},
+{a:"impressive",d:"impressively",n:"impression",x:"impress",xp:"v",az:"令人印象深刻的",dz:"令人印象深刻地",nz:"印象",B:["results","成果"]},
+{a:"attractive",d:"attractively",n:"attraction",x:"attract",xp:"v",az:"吸引人的",dz:"吸引人地",nz:"吸引力",B:["packaging","包裝"],D:2},
+{a:"informative",d:"informatively",n:"information",x:"inform",xp:"v",az:"資訊豐富的",dz:"資訊豐富地",nz:"資訊",B:["website","網站"]},
+{a:"decisive",d:"decisively",n:"decision",x:"decide",xp:"v",az:"果斷的",dz:"果斷地",nz:"決定",A:[2],B:["leadership","領導"]},
+{a:"economical",d:"economically",n:"economy",x:"economize",xp:"v",az:"節省的；經濟的",dz:"節省地",nz:"經濟",A:[3],B:["vehicles","車輛"]},
+{a:"accurate",d:"accurately",n:"accuracy",x:"inaccuracy",xp:"n",az:"準確的",dz:"準確地",nz:"準確性",A:[1],B:["reports","報告"],C:["forecast","預測"]}
+];
+const SUBJ=[["The team","團隊"],["Our staff","我們的員工"],["Mr. Ortiz","奧蒂茲先生"],["The new manager","新經理"]];
+const FA={1:["completed the project ____.","{s}{dz}完成了專案。","completed"],2:["handled the customer's complaint ____.","{s}{dz}處理了顧客的客訴。","handled"],3:["The new machines operate ____, even at night.","新機器即使在夜間也能{dz}運作。","operate"]};
+const FB=[["The company is known for its ____ {N}.","這家公司以{az}{NZ}聞名。"],["Customers often mention our ____ {N} in their reviews.","顧客常在評論中提到我們{az}{NZ}。"]];
+const FC=[["Everyone praised the ____ of the new {N}.","大家都稱讚新{NZ}的{nz}。"]];
+const FD={1:["The new model is ____ faster than the old one.","新型號比舊款快{dz}。"],2:["The brochure was ____ designed by an outside agency.","這本手冊由外部公司{dz}設計。"],3:["The report was ____ researched before it was published.","這份報告發表前經過{dz}研究。"]};
+const PZ={n:"名詞",v:"動詞",adj:"形容詞",adv:"副詞","n/v":"名詞或動詞"};
+function posOf(f,w){return w===f.a?"adj":w===f.d?"adv":w===f.n?"n":f.xp}
+function genWordForm(r){
+  const opts=[];FAM.forEach((f,i)=>{(f.A||[]).forEach(k=>opts.push(["A",i,k]));if(f.B)FB.forEach((_,k)=>opts.push(["B",i,k]));if(f.C)opts.push(["C",i,0]);if(f.D)opts.push(["D",i,f.D])});
+  const [slot,fi,k]=pk(r,opts),f=FAM[fi],s=pk(r,SUBJ);let q,zh,ans,rule,lv,wrong;
+  if(slot==="A"){const fr=FA[k];q=k===3?fr[0]:s[0]+" "+fr[0];zh=fr[1].replace("{s}",s[1]).replace("{dz}",f.dz);ans=f.d;lv=1;
+    rule=`空格在句尾，修飾動詞 ${fr[2]}（說明動作「怎麼做」），要用副詞。`;
+    wrong={adj:"形容詞只能修飾名詞或放在 be 動詞後面，不能修飾動詞。",n:"名詞不能用來修飾動詞，句子也不缺名詞。",v:"句子已經有動詞了，空格不能再放一個動詞。","n/v":"名詞或動詞都不能修飾動詞，這裡要副詞。"}}
+  else if(slot==="B"){const fr=FB[k];q=fr[0].replace("{N}",f.B[0]);zh=fr[1].replace("{az}",f.az).replace("{NZ}",f.B[1]);ans=f.a;lv=1;
+    rule=`空格在所有格（its / our）和名詞 ${f.B[0]} 中間，用來修飾名詞，要用形容詞。`;
+    wrong={adv:"副詞不能修飾名詞，只能修飾動詞、形容詞或副詞。",n:"這裡已經有名詞了，空格要的是修飾它的形容詞；放名詞會變成兩個名詞硬接在一起。",v:"動詞不能放在所有格和名詞中間。","n/v":"名詞或動詞都不能放在所有格和名詞中間修飾名詞。"}}
+  else if(slot==="C"){const fr=FC[k];q=fr[0].replace("{N}",f.C[0]);zh=fr[1].replace("{NZ}",f.C[1]).replace("{nz}",f.nz);ans=f.n;lv=2;
+    rule="空格在冠詞 the 和介系詞 of 中間，是 praise（稱讚）的受詞，要用名詞。";
+    wrong={adj:"形容詞後面要有名詞才能用，the ___ of 中間不能只放形容詞。",adv:"副詞不能放在 the 後面當名詞用。",v:"動詞不能放在冠詞 the 後面。",n:"這個名詞的意思不對，放進去句意不通。","n/v":"這個字當名詞意思不合（care 是照顧、關心），不是這裡要的「謹慎、仔細」。"}}
+  else {const fr=FD[k];q=fr[0];zh=fr[1].replace("{dz}",f.dz);ans=f.d;lv=k===1?3:2;
+    rule=k===1?"空格修飾比較級 faster，要用副詞（much / far / considerably / significantly 都能加強比較級）。":"空格在 was 和過去分詞中間，修飾分詞，要用副詞。";
+    wrong={adj:"形容詞不能修飾比較級或過去分詞，要用副詞。",n:"名詞不能放在這裡修飾後面的字。",v:"句子已經有動詞，不能再放一個動詞。","n/v":"名詞或動詞都不能修飾後面的字。"}}
+  const forms=[f.a,f.d,f.n,f.x];const others=forms.filter(w=>w!==ans);
+  const ox=[`${ans} 是${PZ[posOf(f,ans)]}。${rule}`].concat(others.map(w=>{const p=posOf(f,w);return `${w} 是${PZ[p]}，${wrong[p]||"詞性不對。"}`}));
+  return {lv,f:3,cat:"詞性",tp:"詞性判斷",q,o:[ans].concat(others),zh,why:rule+` 所以選 ${ans}。`,
+    mean:`${f.a}（${f.az}）／${f.d}（${f.dz}）／${f.n}（${f.nz}）`,use:`形容詞＋名詞：${f.a} ${f.B?f.B[0]:"results"}；動詞＋副詞：work ${f.d}`,
+    mem:"先看空格前後：後面是名詞 → 形容詞；修飾動詞、形容詞、分詞或比較級 → 副詞（-ly）；在 the／所有格後面而且後面沒有名詞 → 名詞。",ox,key:"wf-"+slot};
+}
+
+/* ---------- 3. 連接詞 vs 介系詞（因為／儘管／在…期間） ---------- */
+const EVT=[["the outdoor concert","戶外音樂會"],["the company picnic","公司野餐"],["the factory tour","工廠參觀"],["the product launch","產品發表會"],["the training session","訓練課程"],["the grand opening","開幕活動"],["the shareholders' meeting","股東大會"]];
+const RSN=[["bad weather","the weather was bad","天氣不好"],["a power outage","the power went out","停電"],["a scheduling conflict","the speaker had a scheduling conflict","時間衝突"],["low registration numbers","few people registered","報名人數太少"],["a technical problem","there was a technical problem","技術問題"],["heavy traffic","the traffic was heavy","交通壅塞"],["the strong winds","the winds were strong","強風"],["a shortage of staff","the company was short of staff","人手不足"]];
+const BAD=[["was postponed","延期"],["was canceled","取消"],["was delayed","延誤"]];
+const GOOD=[["went ahead as planned","照計畫進行"],["was held as scheduled","照常舉行"]];
+const CW={"because of":["介系詞片語","因為"],"due to":["介系詞片語","因為"],"owing to":["介系詞片語","因為"],"because":["連接詞","因為"],"since":["連接詞","因為；自從"],"despite":["介系詞","儘管"],"in spite of":["介系詞片語","儘管"],"although":["連接詞","雖然"],"even though":["連接詞","即使"],"so that":["連接詞","以便"],"unless":["連接詞","除非"]};
+function cwExplain(w,isClause,rel){const [p,m]=CW[w];const prep=p.startsWith("介");
+  if(prep&&isClause) return `${w} 是${p}（${m}），後面只能接名詞，但空格後面是完整的句子（有主詞和動詞）。`;
+  if(!prep&&!isClause) return `${w} 是${p}（${m}），後面要接完整句子，但空格後面只有名詞片語。`;
+  return `${w} 雖然詞性符合，但意思是「${m}」，放進句子語意${rel}。`}
+function genConnector(r){
+  const e=pk(r,EVT),rs=pk(r,RSN),clause=r()<.5,concession=r()<.4;
+  let ans,ds,q,zh,why;
+  if(!concession){const b=pk(r,BAD);ans=clause?pk(r,["because","since"]):pk(r,["because of","due to","owing to"]);
+    ds=clause?["because of",pk(r,["although","even though"]),pk(r,["so that","unless"])]:["because",pk(r,["despite","in spite of"]),pk(r,["although","so that"])];
+    q=`${cap(e[0])} ${b[0]} ____ ${clause?rs[1]:rs[0]}.`;zh=`${e[1]}因為${rs[2]}而${b[1]}。`;
+    why=`這句是「因為${rs[2]}，所以${b[1]}」的因果關係。空格後面是${clause?"完整句子，要用連接詞":"名詞片語，要用介系詞（片語）"}，所以選 ${ans}。`}
+  else {const g=pk(r,GOOD);ans=clause?pk(r,["although","even though"]):pk(r,["despite","in spite of"]);
+    ds=clause?["despite",pk(r,["because","since"]),pk(r,["so that","unless"])]:["although",pk(r,["because of","due to"]),"because"];
+    q=`${cap(e[0])} ${g[0]} ____ ${clause?rs[1]:rs[0]}.`;zh=`儘管${rs[2]}，${e[1]}仍${g[1]}。`;
+    why=`${rs[2]}本來會影響活動，但活動仍${g[1]}，是「讓步／轉折」關係。空格後面是${clause?"完整句子，要用連接詞 although / even though":"名詞片語，要用介系詞 despite / in spite of"}。`}
+  const rel=concession?"不合（這裡是轉折，不是因果或其他關係）":"不合（這裡是因果關係）";
+  const ox=[`${ans} 是${CW[ans][0]}（${CW[ans][1]}），${clause?"後面接完整句子":"後面接名詞片語"}，詞性和語意都正確。`].concat(ds.map(w=>cwExplain(w,clause,rel)));
+  return {lv:2,f:3,cat:"連接詞",tp:"活動通知",q,o:[ans].concat(ds),zh,why,mean:"因為：because（+句子）／because of、due to（+名詞）；儘管：although（+句子）／despite（+名詞）",
+    use:"The event was canceled because of the rain. / The event was canceled because it rained. / Despite the rain, the event went ahead.",
+    mem:"先看空格後面：有主詞＋動詞 → 連接詞；只有名詞 → 介系詞。再看語意是「因果」還是「轉折」。",ox,key:"conn-"+(concession?"c":"r")+(clause?"S":"N")};
+}
+const PERIOD=[["the presentation","the speaker is presenting","簡報"],["the safety inspection","the inspectors are checking the equipment","安全檢查"],["the renovation","the lobby is being renovated","整修"],["the busy holiday season","the store is busy with holiday shoppers","假期旺季"]];
+const DURING_MAIN=[["Please turn off your mobile phone","請關掉手機"],["Visitors must stay with their guide","訪客必須跟著導覽員"],["Additional staff will be available to help customers","會有額外人員協助顧客"]];
+function genDuring(r){const p=pk(r,PERIOD),m=pk(r,DURING_MAIN),clause=r()<.5;const ans=clause?"while":"during";
+  const ds=clause?["during","despite","because of"]:["while","although","since"];
+  const exp={while:"while 是連接詞（當…時），後面要接完整句子。",during:"during 是介系詞（在…期間），後面只能接名詞。",despite:"despite 是介系詞（儘管），不能接句子，語意也不對。","because of":"because of 是介系詞片語（因為），不能接句子，語意也不對。",although:"although 是連接詞（雖然），後面要接句子，而且語意不對。",since:"since 當連接詞要接句子；當介系詞是「自從」某個過去時間點，這裡語意不對。"};
+  return {lv:2,f:3,cat:"連接詞",tp:"公告",q:`${m[0]} ____ ${clause?p[1]:p[0]}.`,o:[ans].concat(ds),zh:`${p[2]}期間，${m[1]}。`,
+    why:`這句表示「在${p[2]}期間」。空格後面是${clause?"完整句子，要用連接詞 while":"名詞，要用介系詞 during"}。`,
+    mean:"during ＋名詞／while ＋句子，意思都是「在…期間」",use:"during the meeting / while the meeting is in progress",mem:"while 和 during 意思一樣、詞性不同，是多益最愛考的一對。",
+    ox:[(clause?exp.while:exp.during)+" 正確。"].concat(ds.map(w=>exp[w])),key:"during-"+(clause?"S":"N")}}
+
+/* ---------- 4. 介系詞：by / until，時間 at / on / in ---------- */
+const DOCS=[["report","報告"],["expense form","費用申請表"],["application","申請書"],["signed contract","簽好的合約"],["survey","問卷"],["timesheet","工時表"]];
+const DAYS=[["Friday","星期五"],["March 15","3 月 15 日"],["the end of the month","月底"],["next Monday","下星期一"],["noon tomorrow","明天中午"]];
+const PLACES=[["cafeteria","員工餐廳"],["parking garage","停車場"],["fitness center","健身中心"],["east entrance","東側入口"],["library","圖書室"]];
+function genByUntil(r){const d=pk(r,DAYS),useBy=r()<.55;let q,zh,ans;
+  if(useBy){const doc=pk(r,DOCS);q=`Please submit your ${doc[0]} ____ ${d[0]}.`;zh=`請在${d[1]}前提交你的${doc[1]}。`;ans="by"}
+  else{const p=pk(r,PLACES);q=`The ${p[0]} will remain closed ____ ${d[0]}.`;zh=`${p[1]}會一直關閉到${d[1]}。`;ans="until"}
+  const ds=useBy?["until","since","during"]:["by","since","during"];
+  const ex={by:useBy?"by＝在某時間點之前（完成），搭配 submit 這種一次就完成的動作，正確。":"by 表示「在…之前完成」，但 remain closed 是持續的狀態，要用 until（一直到）。",
+    until:useBy?"until 表示「持續到某時間」，搭配持續的動作（wait、stay、remain）；submit 是一次完成的動作，不能「一直提交到」星期五。":"until＝一直持續到某時間，搭配 remain closed（持續關閉）的狀態，正確。",
+    since:"since＝自從，要接過去的時間點，通常搭配完成式，這裡是未來的時間，不對。",during:"during 後面接一段期間（during the week），不是一個時間點。"};
+  return {lv:2,f:3,cat:"介系詞",tp:"期限",q,o:[ans].concat(ds),zh,why:useBy?"submit 是一次完成的動作，要表達「在期限之前完成」用 by。":"remain closed 是持續狀態，「一直關閉到某天」用 until。",
+    mean:"by＝在…之前（期限）；until＝一直到（持續）",use:"submit it by Friday / wait until Friday / stay open until 9 p.m.",mem:"問自己：動作是「做完就好」（by）還是「一直持續」（until）？",
+    ox:[ex[ans]].concat(ds.map(w=>ex[w])),key:"byuntil-"+ans}}
+const TIMES={at:[["9 a.m.","上午九點"],["noon","中午"],["3:30 p.m.","下午三點半"]],on:[["Monday","星期一"],["May 3","5 月 3 日"],["Friday afternoon","星期五下午"],["the first day of the month","每月第一天"]],in:[["June","六月"],["2027","2027 年"],["the spring","春天"],["the afternoon","下午"]]};
+const STARTS=[["The workshop will begin","工作坊將在{t}開始。"],["The new store is scheduled to open","新店預計在{t}開幕。"],["Our team meeting takes place","我們的團隊會議在{t}舉行。"]];
+function genTimePrep(r){const ans=pk(r,["at","on","in"]),t=pk(r,TIMES[ans]),s=pk(r,STARTS);
+  const ex={at:"at 用在時刻、時間點（at 9 a.m.、at noon）。",on:"on 用在星期幾、日期、特定某天的早上或下午（on Monday、on May 3、on Friday afternoon）。",in:"in 用在月份、年份、季節，或一般的 in the morning / afternoon。",for:"for 後面接一段時間長度（for two hours、for three days），不是時間點或日期。"};
+  const ds=["at","on","in"].filter(w=>w!==ans).concat(["for"]);
+  return {lv:1,f:3,cat:"介系詞",tp:"時間",q:`${s[0]} ____ ${t[0]}.`,o:[ans].concat(ds),zh:s[1].replace("{t}",t[1]),why:`${t[0]} 屬於「${ans==="at"?"時刻":ans==="on"?"特定的某一天":"月、年、季節或一段較長的時間"}」，所以用 ${ans}。`,
+    mean:"時間介系詞 at / on / in",use:"at 9 a.m. / on Monday / in June",mem:"由小到大：at（時刻）→ on（某一天）→ in（月、年、季）。有星期幾就用 on。",
+    ox:[ex[ans]+" 正確。"].concat(ds.map(w=>ex[w]+" 不適合 "+t[0]+"。")),key:"time-"+ans}}
+
+/* ---------- 5. 動詞後面接 to V 還是 V-ing ---------- */
+const VTO=[["decided","決定"],["planned","計畫"],["agreed","同意"],["promised","承諾"],["hopes","希望"],["intends","打算"],["refused","拒絕"],["offered","提議"]];
+const VING=[["considered","考慮"],["suggested","建議"],["recommended","建議"],["avoided","避免"],["postponed","延後"],["discussed","討論"]];
+const ACT=[["hire","hiring","hired","additional staff","雇用更多員工"],["open","opening","opened","a new branch in Kaohsiung","在高雄開新分店"],["expand","expanding","expanded","the warehouse","擴建倉庫"],["reduce","reducing","reduced","shipping costs","降低運費"],["update","updating","updated","the company website","更新公司網站"],["extend","extending","extended","the deadline","延長截止期限"],["relocate","relocating","relocated","the head office","搬遷總公司"],["offer","offering","offered","free delivery","提供免運"],["hold","holding","held","the meeting online","在線上開會"],["purchase","purchasing","purchased","new laptops","購買新筆電"]];
+const SUBJ2=[["The manager","經理"],["Our company","我們公司"],["The board","董事會"],["Ms. Wang","王小姐"]];
+function genVerbPattern(r){const toV=r()<.55,v=pk(r,toV?VTO:VING),a=pk(r,ACT.filter(x=>!(v[0]==="offered"&&x[0]==="offer"))),s=pk(r,SUBJ2);
+  const ans=toV?"to "+a[0]:a[1],ds=toV?[a[1],a[0],a[2]]:["to "+a[0],a[0],a[2]];
+  const ex={to:`${v[0]}（${v[1]}）後面接 to V（不定詞），因為是「還沒做、打算要做」的事。`,ing:`${v[0]}（${v[1]}）後面接 V-ing（動名詞）。`};
+  const info=w=>w==="to "+a[0]?(toV?`to ${a[0]} 正確：${ex.to}`:`${v[0]} 後面不接 to V，要接 V-ing。`)
+    :w===a[1]?(toV?`${v[0]} 後面不接 V-ing，要接 to V。`:`${a[1]} 正確：${ex.ing}`)
+    :w===a[0]?`${a[0]} 是原形動詞，前面已經有動詞 ${v[0]}，不能直接再接一個原形動詞。`:`${a[2]} 是過去式／過去分詞，不能直接接在動詞 ${v[0]} 後面。`;
+  return {lv:2,f:2,cat:"動詞形式",tp:"商務決策",q:`${s[0]} ${v[0]} ____ ${a[3]}.`,o:[ans].concat(ds),zh:`${s[1]}${v[1]}${a[4]}。`,
+    why:toV?`${v[0]}（${v[1]}）屬於後面接 to V 的動詞，所以選 ${ans}。`:`${v[0]}（${v[1]}）屬於後面接 V-ing 的動詞，所以選 ${ans}。`,
+    mean:"動詞＋to V／動詞＋V-ing",use:"接 to V：decide, plan, agree, promise, hope, intend, refuse, offer；接 V-ing：consider, suggest, recommend, avoid, postpone, discuss",
+    mem:"to V 多半有「未來、打算」的感覺（決定要、計畫要、答應要）；V-ing 多半是「針對這件事本身」（考慮、建議、避免、延後）。把兩組各背一次。",
+    ox:[ans].concat(ds).map(info),key:"vp-"+v[0]}}
+
+/* ---------- 6. 時態（看時間線索） ---------- */
+const VB=[["visit","visits","visited","visited","visiting","the Osaka office","大阪辦公室","參觀"],["meet","meets","met","met","meeting","with the new clients","和新客戶","見面"],["review","reviews","reviewed","reviewed","reviewing","the sales figures","銷售數字","檢查"],["train","trains","trained","trained","training","the new interns","新實習生","訓練"],["inspect","inspects","inspected","inspected","inspecting","the production line","生產線","檢查"]];
+const S3=[["Mr. Lee","李先生"],["Our director","我們的處長"],["Ms. Novak","諾瓦克小姐"]];
+const MK=[["yesterday","past","昨天",1],["last Thursday","past","上星期四",1],["every Monday","pres","每個星期一都會",1],["next week","fut","下星期將",1],["tomorrow morning","fut","明天早上將",1],["three times this year","perf","今年已經",2],["at the moment","prog","現在正在",1],["by the end of next month","fperf","到下個月底前將已經",3]];
+const TF={past:[v=>v[2],"過去式：表示過去某個時間發生、已經結束的事。"],pres:[v=>v[1],"現在簡單式（第三人稱加 s）：表示習慣、固定會做的事。"],fut:[v=>"will "+v[0],"未來式 will + 原形：表示未來會發生的事。"],perf:[v=>"has "+v[3],"現在完成式 has + p.p.：表示從過去持續到現在。"],prog:[v=>"is "+v[4],"現在進行式 is + V-ing：表示現在正在進行。"],fperf:[v=>"will have "+v[3],"未來完成式 will have + p.p.：表示到未來某時間點已經完成。"]};
+function genTense(r){const v=pk(r,VB),s=pk(r,S3),m=pk(r,MK),tense=m[1];
+  let others=pkN(r,Object.keys(TF),3,[tense]);
+  if(tense==="perf"&&!others.includes("past"))others[0]="past";
+  const ans=TF[tense][0](v),ds=others.map(t=>TF[t][0](v));
+  const zhV=v[0]==="meet"?`${v[6]}${v[7]}`:`${v[7]}${v[6]}`;
+  return {lv:m[3],f:3,cat:"時態語態",tp:"工作行程",q:`${s[0]} ____ ${v[5]} ${m[0]}.`,o:[ans].concat(ds),zh:tense==="perf"?`${s[1]}今年已經${zhV}三次了。`:`${s[1]}${m[2]}${zhV}。`,
+    why:`時間線索是「${m[0]}」，要用${TF[tense][1].split("：")[0]}。`,mean:"多益時態題：先找時間副詞",use:"yesterday → 過去式；every day → 現在式；next week → will；since / so far / three times this year → 完成式；by + 未來時間 → 未來完成式",
+    mem:"時態題不用翻譯整句，先圈出時間線索（yesterday、since、next、by the time），答案通常就出來了。",
+    ox:[`${ans}：${TF[tense][1]} 和「${m[0]}」相符。`].concat(others.map((t,i)=>`${ds[i]}：${TF[t][1]} 和「${m[0]}」不相符。`)),key:"tense-"+tense}}
+
+/* ---------- 7. 被動語態 ---------- */
+const PV=[["package","包裹","deliver","delivered","delivering","送達"],["contract","合約","sign","signed","signing","簽署"],["broken printer","壞掉的印表機","repair","repaired","repairing","修理"],["order","訂單","ship","shipped","shipping","出貨"],["conference room","會議室","reserve","reserved","reserving","預訂"],["final report","最終報告","submit","submitted","submitting","提交"]];
+const PM=[["yesterday","was {pp}","昨天被",["{pp}","was {ing}","has {pp}"]],["next Monday","will be {pp}","下星期一會被",["will {v}","is {pp}","will {ing}"]],["already","has already been {pp}","已經被",["has already {pp}","is already {ing}","already {pp}"]]];
+function genPassive(r){const t=pk(r,PV),m=pk(r,PM);const f=x=>x.replace("{pp}",t[3]).replace("{ing}",t[4]).replace("{v}",t[2]);
+  const ans=f(m[1]),ds=m[3].map(f);const q=m[0]==="already"?`The ${t[0]} ____.`:`The ${t[0]} ____ ${m[0]}.`;
+  const desc=w=>/^will \w+ing$/.test(w)?"will 後面要接原形動詞，不能接 V-ing。":/^already /.test(w)?"缺少 be 動詞或助動詞 has，句子沒有完整的動詞。":/^(was|will be|has already been|is) /.test(w)&&w.includes(t[3])?"被動語態，但時態和時間線索「"+m[0]+"」不合。":"這是主動語態，等於說「"+t[1]+"自己去"+t[5]+"」，不合理；而且後面也沒有受詞。";
+  return {lv:2,f:3,cat:"時態語態",tp:"被動語態",q,o:[ans].concat(ds),zh:`${t[1]}${m[2]}${t[5]}${m[0]==="already"?"了":""}。`,
+    why:`${t[1]}不會自己「${t[5]}」，它是被人${t[5]}的，所以要用被動語態（be + p.p.）；再配合時間「${m[0]}」選時態。`,
+    mean:"被動語態：be 動詞 + 過去分詞（p.p.）",use:"was delivered（過去）/ will be delivered（未來）/ has been delivered（完成）",
+    mem:"先問主詞能不能自己做這個動作。東西（包裹、合約、報告、房間）通常是「被」處理的 → 被動。",
+    ox:[`${ans}：被動語態，時態也符合「${m[0]}」。`].concat(ds.map(w=>`${w}：${desc(w)}`)),key:"passive"}}
+
+/* ---------- 8. 關係詞 ---------- */
+const REL=[
+["Employees ____ wish to attend the seminar must register online.","想參加研討會的員工必須線上報名。","who","人＋子句缺主詞"],
+["Customers ____ orders were delayed will receive a discount coupon.","訂單延誤的顧客會收到折扣券。","whose","後面接名詞 orders，表示「誰的」"],
+["The printer ____ was purchased last year already needs repairs.","去年買的印表機已經需要修理了。","which","物＋子句缺主詞"],
+["Ms. Chen is the consultant ____ we hired to improve our website.","陳小姐是我們請來改善網站的顧問。","whom","人＋子句缺受詞（hired 的受詞）"],
+["Visitors ____ arrive after 5 p.m. must sign in at the front desk.","下午五點後抵達的訪客必須在櫃檯登記。","who","人＋子句缺主詞"],
+["The hotel ____ we stayed at last year has been renovated.","我們去年住的飯店已經整修過了。","which","物＋子句缺受詞（at 的受詞）"],
+["Applicants ____ résumés are incomplete will not be considered.","履歷不完整的應徵者將不予考慮。","whose","後面接名詞 résumés，表示「誰的」"],
+["The software ____ the IT team installed has improved our efficiency.","資訊團隊安裝的軟體提升了我們的效率。","which","物＋子句缺受詞"],
+["Anyone ____ needs a parking permit should contact Mr. Ruiz.","需要停車證的人請聯絡魯伊茲先生。","who","人＋子句缺主詞"],
+["The company ____ products we distribute is based in Germany.","我們代理其產品的公司總部在德國。","whose","後面接名詞 products，表示「哪家公司的」"],
+["We need a manager ____ can lead a team of 20 people.","我們需要一位能帶領二十人團隊的經理。","who","人＋子句缺主詞"],
+["The report, ____ was released on Monday, shows strong growth.","星期一公布的報告顯示強勁成長。","which","逗號後的補充說明，指物只能用 which"]];
+const RELX={who:"who 指人，在子句裡當主詞。",whom:"whom 指人，在子句裡當受詞（後面已有主詞）。",whose:"whose 是所有格，後面一定要接名詞（whose orders）。",which:"which 指事物，在子句裡當主詞或受詞。",what:"what＝the thing(s) that，本身已包含先行詞，前面不能再有名詞。",that:"that 可以代替 who / which，但不能放在逗號後面，也不能代替 whose。"};
+function genRelative(r){const it=pk(r,REL),ans=it[2];const pool=["who","whom","whose","which","what"].filter(w=>w!==ans);const ds=pkN(r,pool,3);
+  return {lv:it[0].includes(", ____")||ans==="whom"?3:2,f:2,cat:"代名詞關係詞",tp:"關係子句",q:it[0],o:[ans].concat(ds),zh:it[1],why:`先看先行詞是人還是物，再看空格後面缺什麼：這題是「${it[3]}」，所以選 ${ans}。`,
+    mean:"關係代名詞 who / whom / whose / which",use:"people who... / things which... / people whose + 名詞",mem:"兩步驟：①先行詞是人還是物？②空格後面缺主詞、缺受詞，還是接著一個名詞（→ whose）？",
+    ox:[`${RELX[ans]} 這題正確。`].concat(ds.map(w=>`${RELX[w]} 不符合這句的結構。`)),key:"rel-"+ans}}
+
+/* ---------- 9. 比較級、最高級 ---------- */
+const SHORT=[["revenue","營收","high","higher","highest","高"],["demand","需求","strong","stronger","strongest","強"],["shipping cost","運費","low","lower","lowest","低"]];
+const LONG=[["efficient","有效率"],["affordable","實惠"],["reliable","可靠"],["expensive","貴"]];
+const SUPER=[["popular","受歡迎"],["expensive","貴"],["reliable","可靠"]];
+function genCompare(r){const t=r();let q,zh,ans,ds,why,ox;
+  if(t<.4){const s=pk(r,SHORT);q=`This year's ${s[0]} is ____ than last year's.`;zh=`今年的${s[1]}比去年${s[5]}。`;ans=s[3];ds=[s[2],s[4],"more "+s[2]];
+    why="句中有 than，要用比較級；短的形容詞加 -er。";ox=[`${ans}：比較級，搭配 than，正確。`,`${s[2]}：原級，不能和 than 連用。`,`${s[4]}：最高級，要搭配 the，且不能和 than 連用。`,`more ${s[2]}：單音節形容詞直接加 -er，不用 more。`]}
+  else if(t<.75){const l=pk(r,LONG);q=`The new model is ____ than the old one.`;zh=`新型號比舊款更${l[1]}。`;ans="more "+l[0];ds=[l[0]+"er","most "+l[0],l[0].replace(/e?$/,"")+(l[0].endsWith("le")?"y":"ly")];
+    ds[2]=l[0]==="reliable"?"reliably":l[0]==="affordable"?"affordably":l[0]+"ly";
+    why="句中有 than，要用比較級；多音節的形容詞用 more ＋原級。";ox=[`${ans}：多音節形容詞的比較級，正確。`,`${ds[0]}：多音節形容詞不能加 -er。`,`${ds[1]}：最高級，不能和 than 連用。`,`${ds[2]}：副詞，is 後面要接形容詞，而且沒有比較級形式。`]}
+  else {const s=pk(r,SUPER);q=`This is the ____ item in our spring catalog.`;zh=`這是我們春季型錄中最${s[1]}的商品。`;ans="most "+s[0];ds=["more "+s[0],s[0]+"est",s[0]==="reliable"?"reliably":s[0]+"ly"];
+    why="the ___ + 名詞 + in 範圍，是最高級；多音節形容詞用 most。";ox=[`${ans}：最高級，搭配 the 和範圍 in our catalog，正確。`,`${ds[0]}：比較級，要搭配 than，這裡沒有比較對象。`,`${ds[1]}：多音節形容詞不能加 -est。`,`${ds[2]}：副詞不能修飾名詞 item。`]}
+  return {lv:t<.4?1:2,f:2,cat:"詞性",tp:"比較級",q,o:[ans].concat(ds),zh,why,mean:"比較級（-er / more）與最高級（-est / most）",use:"higher than / more reliable than / the most popular item in",
+    mem:"看到 than → 比較級；看到 the ___ of / in → 最高級。短字加 -er / -est，長字用 more / most。",ox,key:"cmp"}}
+
+/* ---------- 10. 閱讀短文（Part 7 風格） ---------- */
+const FAC=[["cafeteria","員工餐廳"],["fitness center","健身中心"],["main elevator","主電梯"],["parking garage","停車場"],["conference room on the fifth floor","五樓會議室"]];
+const WHY=[["renovation","整修"],["routine maintenance","例行維護"],["a safety inspection","安全檢查"],["the installation of new equipment","安裝新設備"]];
+const DATES=[["June 3","June 5","June 6"],["October 10","October 12","October 13"],["March 21","March 24","March 25"],["August 1","August 4","August 5"]];
+const ALT=[["use the facilities in Building B","使用 B 棟的設施"],["use the stairs or the service elevator","走樓梯或使用貨梯"],["contact the front desk for assistance","聯絡櫃檯協助"]];
+function genNotice(r){const f=pk(r,FAC),w=pk(r,WHY),d=pk(r,DATES),a=pk(r,ALT);
+  const t=`NOTICE\nThe ${f[0]} will be closed from ${d[0]} to ${d[1]} for ${w[0]}. During this time, employees are asked to ${a[0]}. Normal service will resume on ${d[2]}. We apologize for any inconvenience.`;
+  const kind=Math.floor(r()*3);let q,o,ox,why;
+  if(kind===0){q=`Why will the ${f[0]} be closed?`;const ws=pkN(r,WHY,3,[w]);o=["For "+w[0]].concat(ws.map(x=>"For "+x[0]));why=`公告第一句寫 closed ... for ${w[0]}（因${w[1]}關閉）。`;
+    ox=[`文中寫 for ${w[0]}，正確。`].concat(ws.map(x=>`文中沒有提到 ${x[0]}（${x[1]}），是用其他公告常見的原因來混淆。`))}
+  else if(kind===1){q=`When will the ${f[0]} reopen?`;o=["On "+d[2],"On "+d[0],"On "+d[1],"In two weeks"];why=`最後寫 Normal service will resume on ${d[2]}（${d[2]} 恢復正常）。resume＝恢復。`;
+    ox=[`resume on ${d[2]} ＝ 那天重新開放，正確。`,`${d[0]} 是開始關閉的日子。`,`${d[1]} 是關閉的最後一天，隔天才重新開放。`,"文中沒有提到兩週。"]}
+  else {q="What are employees asked to do?";const as=pkN(r,ALT,2,[a]);o=[cap(a[0])].concat(as.map(x=>cap(x[0])),["Work from home"]);why=`文中寫 employees are asked to ${a[0]}（請員工${a[1]}）。`;
+    ox=[`文中寫 asked to ${a[0]}，正確。`].concat(as.map(x=>`「${x[1]}」是別的公告會出現的指示，這篇沒有提到。`),"文中完全沒有提到在家工作。")}
+  return {lv:1,f:2,cat:"閱讀理解",tp:"公告",t,q,o,zh:`${f[1]}將於 ${d[0]}–${d[1]} 因${w[1]}關閉，期間請員工${a[1]}，${d[2]} 恢復正常。`,why,
+    mean:"resume (v.) 恢復；inconvenience (n.) 不便",use:"be closed for renovation / normal service will resume / we apologize for any inconvenience",mem:"公告題三大重點：為什麼（for ...）、什麼時候（from ... to ...、resume on ...）、要大家做什麼（asked to ...）。先看題目，再回文章找。",ox,key:"notice-"+kind}}
+const PROD=[["office chairs","辦公椅"],["printer cartridges","印表機墨水匣"],["laptop stands","筆電架"],["desk lamps","檯燈"]];
+const DREASON=[["a shortage of materials at our supplier","供應商缺料"],["unexpectedly high demand","需求意外暴增"],["a problem at our shipping partner","合作物流商出問題"]];
+const OFFER=[["a 10 percent discount on your next order","下次訂單打九折"],["free express shipping","免費快遞"],["a full refund if you choose to cancel","若取消可全額退款"]];
+const NAMES=["Ms. Park","Mr. Silva","Ms. Adams","Mr. Kato"];
+function genEmail(r){const p=pk(r,PROD),dr=pk(r,DREASON),of=pk(r,OFFER),n=pk(r,NAMES),num=1000+Math.floor(r()*9000),day=pk(r,["May 20","July 8","September 14","November 2"]);
+  const t=`Dear ${n},\nThank you for your order #${num}. Unfortunately, the ${p[0]} you ordered will be delayed because of ${dr[0]}. We now expect to ship them on ${day}. To thank you for your patience, we would like to offer you ${of[0]}.\nSincerely,\nCustomer Service`;
+  const kind=Math.floor(r()*3);let q,o,ox,why;
+  if(kind===0){q="Why is the order delayed?";const ds=pkN(r,DREASON,2,[dr]);o=[cap(dr[0])].concat(ds.map(x=>cap(x[0])),["The customer's address was incorrect"]);why=`信中寫 delayed because of ${dr[0]}。`;
+    ox=["信中直接寫出這個原因，正確。"].concat(ds.map(x=>`「${x[1]}」是其他延誤信常見的原因，這封沒有提到。`),"信中沒有提到地址錯誤。")}
+  else if(kind===1){q=`What is ${n} offered?`;const ds=pkN(r,OFFER,2,[of]);o=[cap(of[0])].concat(ds.map(x=>cap(x[0])),["A free product sample"]);why=`信中寫 we would like to offer you ${of[0]}。`;
+    ox=["信中提供的補償就是這個，正確。"].concat(ds.map(x=>`「${x[1]}」是其他公司常用的補償，這封沒有提供。`),"信中沒有提到免費樣品。")}
+  else {q="When will the items most likely be shipped?";o=["On "+day,"Today","Within 24 hours","Next year"];why=`信中寫 We now expect to ship them on ${day}。`;
+    ox=[`expect to ship them on ${day}，正確。`,"信中說延誤了，不是今天出貨。","信中沒有提到 24 小時內。","信中沒有提到明年。"]}
+  return {lv:2,f:2,cat:"閱讀理解",tp:"郵件",t,q,o,zh:`客服通知 ${n}：訂單 #${num} 的${p[1]}因${dr[1]}延誤，預計 ${day} 出貨，並提供${of[1]}作為補償。`,why,
+    mean:"unfortunately 很遺憾；patience 耐心",use:"will be delayed because of... / we expect to ship... / to thank you for your patience",mem:"客服延誤信固定結構：道歉 → 原因 → 新日期 → 補償。題目幾乎都考這四點。",ox,key:"email-"+kind}}
+
+/* ---------- 組裝 ---------- */
+const GENS={v:[genVocab,6],w:[genWordForm,5],c:[genConnector,3],d:[genDuring,1],b:[genByUntil,2],t:[genTimePrep,2],p:[genVerbPattern,2],s:[genTense,3],a:[genPassive,2],r:[genRelative,2],m:[genCompare,1],n:[genNotice,2],e:[genEmail,2]};
+const GKEYS=Object.keys(GENS),GW=GKEYS.reduce((s,k)=>s+GENS[k][1],0);
+const GCACHE={};
+function genById(id){if(GCACHE[id])return GCACHE[id];const m=/^g([a-z])(\d+)$/.exec(id);if(!m||!GENS[m[1]])return null;
+  try{const q=GENS[m[1]][0](rng(+m[2]));if(!q||new Set(q.o).size!==4)return null;q.id=id;q.gen=1;GCACHE[id]=q;return q}catch(e){return null}}
+function genRandom(n){const out=[];let guard=0;while(out.length<n&&guard++<n*4){let x=Math.random()*GW,k=GKEYS[0];for(const g of GKEYS){x-=GENS[g][1];if(x<0){k=g;break}}
+  const q=genById("g"+k+Math.floor(Math.random()*1e9));if(q)out.push(q)}return out}
+
+
+/* 口說練習句（自編職場句） */
+const SAY=[
+["Could you send me the agenda before the meeting?","你可以在會議前把議程寄給我嗎？"],
+["The shipment was delayed because of bad weather.","貨物因天候不佳而延誤。"],
+["I'd like to make a reservation for three nights.","我想預訂三晚。"],
+["We need to meet the deadline by Thursday.","我們必須在星期四前趕上期限。"],
+["All employees are required to attend the training.","所有員工都必須參加訓練。"],
+["The elevator is closed for routine maintenance.","電梯因例行維護而暫停使用。"],
+["Thank you for your patience while we fix the problem.","在我們修正問題期間，感謝您的耐心。"],
+["Our sales increased significantly this quarter.","本季我們的銷售大幅成長。"],
+["Please submit your travel expenses by the end of the month.","請在月底前提交差旅費用。"],
+["The manager postponed the meeting until next Wednesday.","經理把會議延到下星期三。"],
+["Is breakfast included in the room rate?","房價有包含早餐嗎？"],
+["I'm calling about the invoice you sent last week.","我打來是想詢問你上週寄來的請款單。"],
+["The new branch is conveniently located near the station.","新分店就在車站附近，交通很方便。"],
+["We will contact qualified applicants next week.","我們下星期會聯絡符合資格的應徵者。"],
+["Three of our clients visited the warehouse on Tuesday.","我們有三位客戶星期二參觀了倉庫。"],
+["They thanked the staff for organizing the event.","他們感謝員工籌辦這次活動。"]
+];
+
+const CATS=["詞性","單字","介系詞","連接詞","動詞形式","時態語態","代名詞關係詞","假設倒裝","閱讀理解"];
+const FREQNOTE={3:"常考",2:"",1:""};
+
+/* ---------- 狀態與儲存 ---------- */
+const KEY="toeic-step-v1";
+const fresh=()=>({v:1,placed:false,est:0,base:0,seen:{},ai:[],aiSay:[],days:{},streak:0,last:"",updated:0,place:null});
+let S=fresh(), db=null, uid=null, dbDoc=null, saveT=null, view="welcome", busy=false;
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayNum=s=>{const [y,m,d]=s.split("-").map(Number);return Math.round(new Date(y,m-1,d).getTime()/864e5)};
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
+function loadLocal(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===1)return o}}catch(e){}return null}
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  clearTimeout(saveT);saveT=setTimeout(async()=>{if(dbDoc){try{await dbDoc.set(JSON.parse(JSON.stringify(S)))}catch(e){}}},800)}
+const L=loadLocal(); if(L) S=Object.assign(fresh(),L);
+
+async function connectDb(){
+  try{
+    const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(!d||!u) return; db=d; uid=await u.id(); if(!uid) return;
+    dbDoc=db.doc("data/users/"+uid+"/toeic");
+    const snap=await dbDoc.get();
+    if(snap.exists){const o=snap.data();
+      if(o&&o.v===1&&(o.updated||0)>(S.updated||0)){S=Object.assign(fresh(),o);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+        if(view==="welcome"||view==="home"){toast("已讀取你上次的學習進度");go(S.placed?"home":"welcome")}}
+      else if((S.updated||0)>(o?.updated||0)) save();
+    } else if(S.updated) save();
+  }catch(e){}
+}
+
+/* ---------- 共用 ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const allQ=()=>BANK.concat(S.ai||[]);
+const BMAP=Object.fromEntries(BANK.map(q=>[q.id,q]));
+function getQ(id){return BMAP[id]||(S.ai||[]).find(q=>q.id===id)||genById(id)}
+function band(s){return s<400?["入門","先打穩單字與基本句型"]:s<600?["基礎","加強詞性判斷、時態與常見搭配"]:s<785?["進階","挑戰關係子句、連接詞與閱讀推論"]:["高階","練速度與進階文法、細節陷阱"]}
+function levelFor(s){return s<450?1:s<700?2:3}
+function markDay(){const t=today();if(S.last!==t){S.streak=(S.last&&dayNum(t)-dayNum(S.last)===1)?S.streak+1:1;S.last=t}S.days[t]=S.days[t]||{n:0,ok:0};return S.days[t]}
+/* 間隔複習：答錯 → 明天再出；連續答對 → 1,3,7,14,30 天 */
+const IV=[1,3,7,14,30];
+function record(q,ok,pick,ord){S.rec=(S.rec||[]).concat(q.q).slice(-150);catStats();const c=S.cs[q.cat]||(S.cs[q.cat]=[0,0]);c[0]++;if(ok)c[1]++;
+  if(q.gen&&ok&&!S.seen[q.id]){const d=markDay();d.n++;d.ok++;return}
+  const r=S.seen[q.id]||{n:0,ok:0,w:0,box:0,due:0};r.pick=pick;r.ord=ord;r.n++;if(ok){r.ok++;r.box=Math.min(r.box+1,IV.length)}else{r.w++;r.box=0}
+  r.due=dayNum(today())+(ok?IV[Math.max(r.box-1,0)]:1);r.lastOk=ok;S.seen[q.id]=r;const d=markDay();d.n++;if(ok)d.ok++}
+function stem(q){return esc(q.q).replace(/_{3,}/g,'<mark>&nbsp;______&nbsp;</mark>')}
+function speakBtn(text){return `<button class="btn ghost small" data-say="${esc(text)}" style="min-height:38px;padding:6px 14px;font-size:14px">朗讀英文</button>`}
+const fillText=q=>q.t?q.q:q.q.replace(/_{3,}/,q.o[0]);
+
+/* ---------- 朗讀（tts，沒有就用瀏覽器語音） ---------- */
+let tts=null;
+async function sayAloud(text){
+  try{ if(tts){await tts.speak(text,{language:"en",rate:.92});return} }catch(e){ if(e&&e.code==="not_granted") tts=null; }
+  try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast("此環境無法播放語音")}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)sayAloud(b.dataset.say)});
+
+/* ---------- 導覽 ---------- */
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)go(b.dataset.v)});
+function go(v){view=v;$("#nav").hidden=!S.placed;document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));
+  ({welcome,home,practice:startPractice,speak,book,result:showPlacement})[v]();window.scrollTo(0,0)}
+
+/* ---------- 首次：歡迎 + 程度測驗 ---------- */
+function welcome(){
+  app.innerHTML=`<h1>先做 20 題，看看你的多益大概幾分</h1>
+  <p>題目從簡單到難，大約 10–15 分鐘。測驗中不會顯示答案，做完會告訴你估計分數、程度與每題詳解。之後再打開這個網頁，會直接從你上次的進度繼續，不會再測一次。</p>
+  <div class="gauge">${gaugeHTML(null)}</div>
+  <div class="row" style="margin-top:22px"><button class="btn" id="go">開始程度測驗</button></div>
+  <p class="note">題目全部是本網頁自編的「多益風格」練習題，依多益常見題型與情境撰寫，不是 ETS 官方考古題（官方試題有著作權，不能直接複製）。估計分數只是參考，不等於正式成績。</p>`;
+  $("#go").onclick=startPlacement;
+}
+function pickPlacement(){const by=l=>shuffle(BANK.filter(q=>q.lv===l));return by(1).slice(0,7).concat(by(2).slice(0,7),by(3).slice(0,6))}
+let T=null;
+function startPlacement(){busy=true;T={qs:pickPlacement().map(prep),i:0,ans:[],picks:[]};renderTest()}
+function prep(q){const order=shuffle([0,1,2,3]);return {q,order,ans:order.indexOf(0)}}
+function renderTest(){
+  const it=T.qs[T.i],q=it.q;
+  app.innerHTML=`<div class="row" style="justify-content:space-between"><b>程度測驗</b><span class="num mute">${T.i+1} / ${T.qs.length}</span></div>
+  <div class="progress"><i style="width:${T.i/T.qs.length*100}%"></i></div>
+  ${qHTML(it,false)}
+  <p class="mute small" style="margin-top:14px">不確定也選一個最可能的答案，這樣估計比較準。</p>`;
+  bindOpts(idx=>{T.ans.push(idx===it.ans);T.picks.push(it.order[idx]);if(T.i+1<T.qs.length){T.i++;renderTest()}else finishPlacement()},false);
+}
+function finishPlacement(){
+  const acc=[1,2,3].map(l=>{const ix=T.qs.map((x,i)=>x.q.lv===l?i:-1).filter(i=>i>=0);return ix.filter(i=>T.ans[i]).length/ix.length});
+  let s=120+840*(0.2*acc[0]+0.35*acc[1]+0.45*acc[2]);s=Math.max(10,Math.min(990,Math.round(s/5)*5));
+  S.placed=true;S.est=s;S.base=s;S.place={s,acc,date:today(),items:T.qs.map((x,i)=>({id:x.q.id,ok:T.ans[i],pick:T.picks[i],ord:x.order}))};
+  T.qs.forEach((x,i)=>record(x.q,T.ans[i],T.picks[i],x.order));save();busy=false;go("result");
+}
+function showPlacement(){
+  const P=S.place;if(!P)return go("home");const [b,tip]=band(P.s);const n=P.items.filter(x=>x.ok).length;
+  app.innerHTML=`<h1>你的多益估計分數</h1>
+  <div class="row" style="align-items:flex-end;gap:16px"><span class="big">${P.s}</span><span style="padding-bottom:12px"><b>${b}程度</b><br><span class="mute">答對 ${n} / ${P.items.length} 題</span></span></div>
+  <div class="gauge">${gaugeHTML(P.s)}</div>
+  <p>接下來建議：<b>${tip}</b>。練習題會以你的程度為中心出題，常考題型會出得比較多，答錯的題目會在隔天、3 天、7 天後再出現，幫你真正記住。</p>
+  <p class="mute small">各難度答對率：基礎 ${Math.round(P.acc[0]*100)}%、中級 ${Math.round(P.acc[1]*100)}%、進階 ${Math.round(P.acc[2]*100)}%。這是 20 題的粗估，不是官方分數。</p>
+  <div class="row" style="margin:18px 0"><button class="btn" id="go">開始學習</button></div>
+  <h2>測驗詳解</h2>
+  ${P.items.map((x,i)=>{const q=getQ(x.id);if(!q)return"";return `<details><summary>${x.ok?'<b style="color:var(--ok)">對</b>':'<b style="color:var(--bad)">錯</b>'}　第 ${i+1} 題：<span class="en">${esc(q.q.slice(0,60))}${q.q.length>60?"…":""}</span></summary>${explainHTML(q,x.ok,x.ord,x.pick)}</details>`}).join("")}`;
+  $("#go").onclick=()=>go("home");
+}
+
+/* ---------- 分數量表（主視覺） ---------- */
+function gaugeHTML(s){
+  const z=[[10,400,"入門","z1"],[400,600,"基礎","z2"],[600,785,"進階","z3"],[785,990,"高階","z4"]];
+  const pct=v=>(v-10)/980*100;
+  return `<div class="scale"><div class="zones">${z.map(([a,b,n,c])=>`<div class="${c}" style="width:${pct(b)-pct(a)}%">${n}</div>`).join("")}</div>
+  ${s!=null?`<div class="marker" style="left:${pct(s)}%"><b>${s}</b></div>`:""}</div>
+  <div class="ticks">${[10,400,600,785,990].map(v=>`<span style="left:${pct(v)}%">${v}</span>`).join("")}</div>`;
+}
+
+/* ---------- 首頁 ---------- */
+function home(){
+  const t=S.days[today()]||{n:0,ok:0};const due=dueList().length;const [b,tip]=band(S.est);
+  const cst=catStats(),total=cst.reduce((a,x)=>a+x[1],0),okAll=cst.reduce((a,x)=>a+Math.round(x[1]*x[2]),0);
+  const delta=S.est-S.base;
+  app.innerHTML=`<h1>歡迎回來，繼續上次的進度</h1>
+  <p class="mute">目前估計 <b class="num" style="color:var(--ink)">${S.est}</b> 分（${b}程度）${delta?`，比第一次測驗${delta>0?"進步":"少了"} <b class="num">${Math.abs(delta)}</b> 分`:""}。建議重點：${tip}。</p>
+  <div class="gauge">${gaugeHTML(S.est)}</div>
+  <div class="stats">
+    <div class="stat"><b class="num">${t.n}</b><span>今天已練習題數</span></div>
+    <div class="stat"><b class="num">${t.n?Math.round(t.ok/t.n*100)+"%":"—"}</b><span>今天正確率</span></div>
+    <div class="stat"><b class="num">${due}</b><span>今天該複習的錯題</span></div>
+    <div class="stat"><b class="num">${S.streak||0}</b><span>連續學習天數</span></div>
+  </div>
+  <div class="row"><button class="btn" id="p">開始今日練習（10 題）</button><button class="btn ghost" id="sp">口說練習</button></div>
+  <h2>各題型掌握度</h2>
+  <div class="bars">${catStats().map(([c,n,r])=>`<div class="brow"><span>${c}</span><div class="btrack"><i class="${n&&r<.6?"low":""}" style="width:${n?r*100:0}%"></i></div><span class="num mute">${n?Math.round(r*100)+"%":"未練"}</span></div>`).join("")}</div>
+  <p class="mute small" style="margin-top:8px">紅色是正確率低於 60% 的弱點，練習時會多出這類題目。累計 ${total} 題，答對 ${okAll} 題。</p>
+  <div class="panel" style="margin-top:22px"><h3 style="margin-top:0">題庫</h3>
+  <p class="small">內建 ${BANK.length} 題精選題、${VLIST.length} 個多益常考單字，加上出題引擎可以組合出<b>上萬道</b>不同的題目（詞性、連接詞、介系詞、時態、被動、動詞用法、關係詞、比較級、單字、閱讀短文）${(S.ai||[]).length?`，以及 AI 為你出的 <b>${S.ai.length}</b> 題`:""}。每次練習都會依你的程度、弱點和常考題型重新出題、打亂選項，不需要另外加題。${sampleFn?"按「AI 出新題」可以產生全新的題目，題目會越來越多。":""}</p>
+  <div class="row"><button class="btn ghost" id="ai" ${sampleFn?"":"hidden"}>AI 出 5 題新題</button><span class="mute small" id="aimsg">${sampleFn?"":"（在 Claude 裡開啟這個網頁時，才能使用 AI 出新題）"}</span></div></div>
+  <p class="note">題目為自編多益風格練習題（含 AI 生成題），不是 ETS 官方試題。<button class="btn ghost" id="re" style="min-height:32px;padding:2px 12px;font-size:13px;margin-left:6px">重新做程度測驗</button></p>`;
+  $("#p").onclick=()=>go("practice");$("#sp").onclick=()=>go("speak");$("#ai").onclick=()=>aiGenerate($("#ai"),$("#aimsg"));
+  $("#re").onclick=()=>{S.placed=false;save();go("welcome")};
+}
+function catStats(){const m={};CATS.forEach(c=>m[c]=[0,0]);
+  if(!S.cs){S.cs={};for(const [id,r] of Object.entries(S.seen)){const q=getQ(id);if(q){const c=S.cs[q.cat]||(S.cs[q.cat]=[0,0]);c[0]+=r.n;c[1]+=r.ok}}}
+  for(const [c,v] of Object.entries(S.cs))if(m[c]){m[c][0]+=v[0];m[c][1]+=v[1]}
+  return CATS.map(c=>[c,m[c][0],m[c][0]?m[c][1]/m[c][0]:0])}
+function dueList(){const d=dayNum(today());return Object.entries(S.seen).filter(([id,r])=>r.due<=d&&r.box<IV.length&&r.w>0).map(([id])=>getQ(id)).filter(Boolean)}
+
+/* ---------- 練習 ---------- */
+let P=null;
+function pickPractice(n){
+  const lv=levelFor(S.est),weak=new Set(catStats().filter(([c,k,r])=>k>=2&&r<.6).map(x=>x[0]));
+  const due=shuffle(dueList()).slice(0,3);const used=new Set(due.map(q=>q.id));
+  const pool=allQ().concat(genRandom(260)).filter(q=>!used.has(q.id)).map(q=>{const r=S.seen[q.id];let w=q.f*q.f;
+    w*=q.lv===lv?3:Math.abs(q.lv-lv)===1?1.2:.4;if(weak.has(q.cat))w*=2;if(!r)w*=2.5;else if(r.box>=2)w*=.15;else w*=.6;if(q.ai)w*=1.4;return [q,w*Math.random()]});
+  pool.sort((a,b)=>b[1]-a[1]);const stems=new Set(due.map(q=>q.q).concat(S.rec||[])),keys={},out=due.slice();
+  for(const [q] of pool){if(out.length>=n)break;const k=q.key||q.id;if(stems.has(q.q)||(keys[k]||0)>=2)continue;stems.add(q.q);keys[k]=(keys[k]||0)+1;out.push(q)}
+  return shuffle(out);
+}
+function startPractice(){busy=false;P={qs:pickPractice(10).map(prep),i:0,ok:0,done:false};renderPractice()}
+function renderPractice(){
+  const it=P.qs[P.i];
+  app.innerHTML=`<div class="row" style="justify-content:space-between"><b>今日練習</b><span class="num mute">${P.i+1} / ${P.qs.length}　答對 ${P.ok}</span></div>
+  <div class="progress"><i style="width:${P.i/P.qs.length*100}%"></i></div>
+  ${qHTML(it,true)}<div id="ex"></div>
+`;
+  bindOpts(idx=>{busy=true;const ok=idx===it.ans;if(ok)P.ok++;record(it.q,ok,it.order[idx],it.order);S.est=Math.max(10,Math.min(990,S.est+(ok?2*it.q.lv:-2*(4-it.q.lv))));save();
+    $("#ex").innerHTML=explainHTML(it.q,ok,it.order,it.order[idx])+`<div class="row" style="margin-top:16px"><button class="btn" id="nx">${P.i+1<P.qs.length?"下一題":"看結果"}</button></div>`;
+    $("#nx").onclick=()=>{if(P.i+1<P.qs.length){P.i++;renderPractice()}else endPractice()};$("#nx").focus({preventScroll:true});
+  },true);
+}
+function endPractice(){busy=false;const [b]=band(S.est);
+  app.innerHTML=`<h1>完成！答對 ${P.ok} / ${P.qs.length}</h1>
+  <p>練習後估計分數：<b class="num">${S.est}</b>（${b}）。答錯的題目已加進錯題本，明天會再出現，幫你複習。</p>
+  <div class="gauge">${gaugeHTML(S.est)}</div>
+  <div class="row" style="margin-top:20px"><button class="btn" id="a">再練 10 題</button><button class="btn ghost" id="h">回首頁</button><button class="btn ghost" id="bk">看錯題本</button></div>`;
+  $("#a").onclick=()=>go("practice");$("#h").onclick=()=>go("home");$("#bk").onclick=()=>go("book");
+}
+
+/* ---------- 題目與詳解畫面 ---------- */
+function qHTML(it,showMeta){const q=it.q;
+  return `<div class="qcard">${showMeta?`<div class="meta">${q.f===3?'<span class="tag hot">常考題型</span>':""}<span class="tag">${esc(q.cat)}</span><span class="tag">${esc(q.tp||"")}</span>${q.ai?'<span class="tag">AI 自編題</span>':""}${S.seen[q.id]?.w?'<span class="tag" style="color:var(--bad)">複習錯題</span>':""}</div>`:""}
+  ${q.t?`<div class="passage en">${esc(q.t)}</div>`:""}
+  <div class="stem">${stem(q)}</div>
+  <div class="opts">${it.order.map((k,i)=>`<button class="opt" data-i="${i}"><span class="bub">${"ABCD"[i]}</span><span class="en">${esc(q.o[k])}</span></button>`).join("")}</div></div>`}
+function bindOpts(cb,reveal){const bs=[...document.querySelectorAll(".opt")];
+  bs.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;bs.forEach(x=>x.disabled=true);
+    if(reveal){const cur=P.qs[P.i];bs[cur.ans].classList.add("ok");if(i!==cur.ans)b.classList.add("bad")}else b.classList.add("pick");
+    setTimeout(()=>cb(i),reveal?0:220)})}
+function explainHTML(q,ok,ord,pick){
+  ord=Array.isArray(ord)&&ord.length===4?ord:[0,1,2,3];const ox=Array.isArray(q.ox)?q.ox:[];
+  const opts=ord.map((k,i)=>`<div class="oxi${k===0?" ok":""}${k===pick?" mine":""}"><span class="bub">${"ABCD"[i]}</span><div><b class="en">${esc(q.o[k])}</b><small style="color:${k===0?"var(--ok)":"var(--bad)"}">${k===0?"正解":"錯誤"}</small>${k===pick?'<small class="mute">你的選擇</small>':""}<div>${esc(ox[k]||(k===0?"這是正確答案，理由見上方。":"見上方說明。"))}</div></div></div>`).join("");
+  return `<div class="explain">
+  <div class="verdict ${ok?"ok":"bad"}">${ok?"答對了！":"這題答錯了"}　正解：<span class="en">${esc(q.o[0])}</span></div>
+  <p class="en" style="font-size:17px">${esc(fillText(q))}</p>
+  <p class="mute">${esc(q.zh)}</p>
+  <div class="row" style="margin-bottom:6px">${speakBtn(q.t?q.o[0]:fillText(q))}</div>
+  <h3>為什麼是這個答案</h3><p>${esc(q.why)}</p>
+  <h3>四個選項逐一解析</h3><div class="oxl">${opts}</div>
+  <div class="learn"><div><b>這個字／文法是什麼</b>${esc(q.mean)}</div><div><b>怎麼用</b><span class="en">${esc(q.use)}</span></div><div><b>怎麼記</b>${esc(q.mem)}</div></div></div>`}
+
+/* ---------- AI 出新題（sample） ---------- */
+let sampleFn=null;
+async function aiGenerate(btn,msg){
+  if(!sampleFn){msg.textContent="這裡無法使用 AI 出題，仍可以繼續用內建題庫練習。";return}
+  btn.disabled=true;msg.textContent="AI 正在出題，約需 20–60 秒…";
+  const lv=levelFor(S.est);const weak=catStats().filter(([c,n,r])=>n>=2&&r<.6).map(x=>x[0]);
+  const recent=(S.ai||[]).slice(-25).map(q=>q.q.slice(0,50));
+  const prompt=`You write ORIGINAL TOEIC Listening & Reading style practice questions for a Taiwanese learner (explanations in Traditional Chinese, 繁體中文). Never copy real ETS test items; write new ones.
+Learner estimated TOEIC score: ${S.est} (difficulty level ${lv} of 3; 1 = under 450, 2 = 450–700, 3 = 700+).
+Weak categories to emphasise: ${weak.length?weak.join("、"):"none yet"}.
+Favour the most frequently tested TOEIC Part 5 points (word form/詞性, prepositions, conjunctions vs prepositions, verb tense/voice, relative pronouns, business collocations), and include 1 short Part 7 style reading item.
+Avoid repeating these recent stems: ${JSON.stringify(recent)}
+Return ONLY a JSON array of 5 objects with exactly these keys:
+{"lv":1|2|3,"cat":one of ${JSON.stringify(CATS)},"tp":"short Chinese topic like 物流","t":"passage text for reading items, otherwise empty string","q":"English stem using ____ for the blank (or a question for reading)","o":["4 English options"],"a":index 0-3 of the single correct option,"zh":"Chinese translation of the full correct sentence or passage gist","why":"繁體中文: why the answer is right AND why each other option is wrong","mean":"繁體中文: what the key word/grammar point means","use":"common collocations/patterns with short English examples","mem":"繁體中文: a memory trick and a test-taking clue","ox":["4 繁體中文 explanations in the same order as o: for the correct option why it fits; for each wrong option exactly why it cannot go in the blank (grammar, part of speech, collocation or meaning)"]}
+Each question must have exactly one defensible correct answer.`;
+  try{
+    const arr=await sampleFn.json(prompt,{modelTier:"default"});
+    const ok=(Array.isArray(arr)?arr:[]).filter(x=>x&&typeof x.q==="string"&&Array.isArray(x.o)&&x.o.length===4&&Number.isInteger(x.a)&&x.a>=0&&x.a<4).map((x,i)=>{
+      const o=x.o.map(String);const c=o.splice(x.a,1)[0];o.unshift(c);
+      let ox=Array.isArray(x.ox)&&x.ox.length===4?x.ox.map(String):null;if(ox){const oc=ox.splice(x.a,1)[0];ox.unshift(oc)}
+      return {id:"ai"+Date.now().toString(36)+i,ai:1,lv:[1,2,3].includes(x.lv)?x.lv:lv,f:2,cat:CATS.includes(x.cat)?x.cat:"單字",tp:String(x.tp||"").slice(0,12),t:x.t?String(x.t).slice(0,1200):"",q:String(x.q).slice(0,400),o,zh:String(x.zh||""),why:String(x.why||""),mean:String(x.mean||""),use:String(x.use||""),mem:String(x.mem||""),ox:ox||[]}});
+    if(!ok.length) throw {code:"invalid_json"};
+    S.ai=(S.ai||[]).concat(ok).slice(-120);save();msg.textContent=`新增了 ${ok.length} 題，下一次練習就會出現。`;
+    if(view==="home"){const m=msg.textContent;home();$("#aimsg").textContent=m}
+  }catch(e){msg.textContent=e&&e.code==="not_granted"?"你沒有允許使用 AI，仍可用內建題庫練習。":e&&e.code==="rate_limited"?"AI 使用太頻繁，請稍後再試。":"這次出題失敗，請再按一次。";}
+  finally{btn.disabled=false}
+}
+
+/* ---------- 錯題本 ---------- */
+function book(){
+  const list=Object.entries(S.seen).filter(([id,r])=>r.w>0&&getQ(id)).sort((a,b)=>(b[1].w-b[1].ok)-(a[1].w-a[1].ok));
+  const d=dayNum(today());
+  app.innerHTML=`<h1>錯題本</h1><p class="mute">答錯過的題目都在這裡。點開看詳解；答錯的題會在隔天、之後連續答對會在 3、7、14、30 天後回來複習。</p>
+  ${list.length?list.map(([id,r])=>{const q=getQ(id);const left=r.due-d;return `<details><summary><span class="en">${esc(q.o[0])}</span>　<span class="mute small">${esc(q.cat)}・錯 ${r.w} 次・${r.box>=IV.length?"已熟練":left<=0?"今天複習":left+" 天後複習"}</span></summary>
+    ${q.t?`<div class="passage en" style="margin-top:10px">${esc(q.t)}</div>`:""}<p class="en" style="margin-top:10px">${stem(q)}</p>${explainHTML(q,r.lastOk,r.ord,r.pick)}</details>`}).join(""):`<div class="panel"><p style="margin:0">目前沒有錯題。去做幾題練習吧！</p></div>`}`;
+}
+
+/* ---------- 口說練習（dictation + tts） ---------- */
+let dict=null,SP=null;
+const NUMW={"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","12":"twelve","20":"twenty"};
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean).map(w=>NUMW[w]||w);
+function align(a,b){const n=a.length,m=b.length,D=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+  for(let i=0;i<=n;i++)D[i][0]=i;for(let j=0;j<=m;j++)D[0][j]=j;
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  const ops=[];let i=n,j=m;while(i>0||j>0){if(i>0&&j>0&&D[i][j]===D[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){ops.unshift(a[i-1]===b[j-1]?["ok",a[i-1]]:["sub",a[i-1],b[j-1]]);i--;j--}
+    else if(i>0&&D[i][j]===D[i-1][j]+1){ops.unshift(["miss",a[i-1]]);i--}else{ops.unshift(["extra",b[j-1]]);j--}}return ops}
+const FUNC=new Set(["a","an","the","to","of","for","in","on","at","and","is","are","was","by","you","we","i","it","our"]);
+function reason(t,h){
+  if(h==null) return FUNC.has(t)?`「${t}」是虛詞，常被念得太輕或吞掉。可以輕讀，但要念出來。`:`「${t}」沒有被聽到：可能念得太快、太小聲，或和前一個字黏在一起。放慢速度把每個字念完整。`;
+  if(/ed$/.test(t)&&(h===t.replace(/e?d$/,"")||h+"ed"===t||h+"d"===t)) return `「${t}」的過去式字尾 -ed 沒念出來。-ed 有三種念法：/t/（worked）、/d/（delayed）、/ɪd/（visited、postponed 念 /d/）。`;
+  if(/s$/.test(t)&&h===t.replace(/e?s$/,"")) return `「${t}」字尾的 -s 沒念出來。複數或第三人稱的 s 是多益常考的文法，口說也要念清楚。`;
+  if(/th/.test(t)&&!/th/.test(h)) return `「${t}」有 th 音，被聽成「${h}」。th 要把舌尖輕輕放在上下牙齒中間送氣，不是 s、z 或 d。`;
+  if(/v/.test(t)&&/[wb]/.test(h)) return `「${t}」的 v 被聽成 w 或 b。v 要上排牙齒輕咬下唇並振動。`;
+  if((/l/.test(t)&&/r/.test(h))||(/r/.test(t)&&/l/.test(h))) return `「${t}」的 l / r 被混淆。l 舌尖頂上齒後方；r 舌頭往後捲、不碰上顎。`;
+  if(h.length<t.length&&t.startsWith(h.slice(0,Math.max(2,h.length-1)))) return `「${t}」的字尾子音被吞掉，聽起來像「${h}」。英文字尾的 t、d、k、s 要輕輕收尾。`;
+  return `「${t}」被聽成「${h}」。可能是重音位置或母音不清楚，先按「聽示範」再模仿一次。`;
+}
+function newSentence(){const pool=SAY.concat(S.aiSay||[]);let k;do{k=Math.floor(Math.random()*pool.length)}while(pool.length>1&&SP&&pool[k][0]===SP.s[0]);return pool[k]}
+function speak(){
+  SP={s:newSentence(),heard:""};busy=false;
+  app.innerHTML=`<h1>口說練習</h1><p class="mute">先聽示範，再按麥克風把句子念出來。念完會標出被聽錯或漏掉的字，並說明可能的原因。</p>
+  <div class="qcard"><div class="say" id="sent"></div><p class="mute" id="zh"></p>
+  <div class="row">${'<button class="btn ghost" id="demo">聽示範</button><button class="btn ghost" id="slow">慢速示範</button><button class="btn ghost" id="next">換一句</button>'}</div>
+  <div class="row" style="margin-top:20px;gap:18px"><button class="mic" id="mic" aria-label="開始錄音">開始<br>念</button><div style="flex:1"><div class="mute small" id="st">按下紅色按鈕開始念</div><div class="heard en" id="heard"></div></div></div>
+  <div id="res"></div></div>
+  <div class="row" style="margin-top:16px"><button class="btn ghost" id="aisay" ${sampleFn?"":"hidden"}>AI 產生 5 句新句子</button><span class="mute small" id="saymsg"></span></div>
+  <p class="note">語音辨識只能判斷「電腦聽懂了哪些字」，不等於正式的發音評分；偶爾辨識錯誤也可能不是你的問題。句子為自編職場英文。</p>`;
+  showSentence();
+  $("#demo").onclick=()=>sayAloud(SP.s[0]);
+  $("#slow").onclick=async()=>{try{if(tts){await tts.speak(SP.s[0],{language:"en",rate:.7});return}}catch(e){}try{const u=new SpeechSynthesisUtterance(SP.s[0]);u.lang="en-US";u.rate=.65;speechSynthesis.speak(u)}catch(e){}};
+  $("#next").onclick=()=>{SP.s=newSentence();showSentence()};
+  $("#aisay").onclick=aiSentences;
+  const mic=$("#mic");
+  if(!dict){mic.disabled=true;mic.style.opacity=.4;$("#st").textContent="這個瀏覽器無法使用語音辨識。請用電腦或 Android 版的 Chrome、Edge 開啟。"}
+  mic.onclick=()=>{if(!dict)return;
+    if(dict.active()){dict.stop().catch(()=>{});return}
+    SP.heard="";$("#heard").textContent="";$("#res").innerHTML="";
+    dict.start({language:"en-US"}).catch(e=>{$("#st").textContent=e&&e.code==="not_granted"?"你沒有允許麥克風，無法進行口說練習。":"無法開始錄音，請再按一次。"});
+  };
+}
+function showSentence(){$("#sent").textContent=SP.s[0];$("#zh").textContent=SP.s[1];$("#res").innerHTML="";$("#heard").textContent=""}
+function wireDict(){
+  dict.onPartial(({text})=>{if(view==="speak"&&SP)$("#heard").textContent=(SP.heard+" "+text).trim()});
+  dict.onFinal(({text})=>{if(SP){SP.heard=(SP.heard+text).trim();if(view==="speak")$("#heard").textContent=SP.heard}});
+  dict.onState(({state})=>{if(view!=="speak")return;const mic=$("#mic"),st=$("#st");if(!mic)return;
+    if(state==="idle"){mic.classList.remove("on");mic.innerHTML="開始<br>念";busy=false;if(SP&&SP.heard)grade();else st.textContent="沒有聽到聲音，請再試一次。"}
+    else{mic.classList.add("on");mic.innerHTML="念完<br>按我";busy=true;st.textContent=state==="listening"?"正在聽…念完請按按鈕":"準備中…"}});
+}
+function grade(){
+  const tw=SP.s[0].split(/\s+/);const tn=norm(SP.s[0]);const ops=align(tn,norm(SP.heard));
+  let k=0;const issues=[];const marks=[];
+  ops.forEach(o=>{if(o[0]==="extra")return;const disp=tw[k++]||o[1];
+    if(o[0]==="ok")marks.push(`<span class="w ok">${esc(disp)}</span>`);
+    else if(o[0]==="sub"){marks.push(`<span class="w bad" title="聽成 ${esc(o[2])}">${esc(disp)}</span>`);issues.push(reason(o[1],o[2]))}
+    else{marks.push(`<span class="w miss">${esc(disp)}</span>`);issues.push(reason(o[1],null))}});
+  const okN=ops.filter(o=>o[0]==="ok").length,score=Math.round(okN/tn.length*100);
+  S.speak=(S.speak||0)+1;markDay();save();
+  $("#st").textContent="辨識結果（電腦聽到的）：";
+  $("#res").innerHTML=`<div class="explain"><div class="verdict ${score>=90?"ok":"bad"}">${score>=90?"很好！":"再練一次會更好"}　辨識正確 <span class="num">${score}%</span></div>
+  <p class="en" style="font-size:20px;line-height:1.9">${marks.join(" ")}</p>
+  <p class="mute small">綠色＝正確；紅色波浪＝被聽成別的字（滑鼠移上去看聽成什麼）；刪除線＝沒聽到。</p>
+  ${issues.length?`<h3>錯在哪裡、為什麼</h3><ul class="issues">${issues.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p>每個字都被正確辨識，可以試試看念快一點、更自然。</p>"}
+  <div class="row">${issues.length&&sampleFn?'<button class="btn ghost" id="aiex">請 AI 詳細分析發音</button>':""}<button class="btn ghost" id="again">再念一次</button></div><div class="ai-out" id="aiout" style="margin-top:10px"></div></div>`;
+  $("#again").onclick=()=>$("#mic").click();
+  const ax=$("#aiex");if(ax)ax.onclick=async()=>{ax.disabled=true;const out=$("#aiout");out.textContent="分析中…";
+    try{await sampleFn(`你是英文發音老師，學生母語是中文（台灣）。目標句："${SP.s[0]}"。語音辨識聽到："${SP.heard}"。
+請用繁體中文、150 字以內：1) 指出哪幾個字可能念錯、最可能的發音原因（例如母音、重音、字尾子音、連音）；2) 每個字給一個具體的練習方法。不要用 Markdown 標題。`,{onText:({text})=>{out.textContent=text}})}
+    catch(e){out.textContent=e&&e.code==="not_granted"?"你沒有允許使用 AI。":"分析失敗，請再試一次。"}finally{ax.disabled=false}};
+}
+async function aiSentences(){
+  const btn=$("#aisay"),msg=$("#saymsg");if(!sampleFn){msg.textContent="這裡無法使用 AI。";return}
+  btn.disabled=true;msg.textContent="AI 正在寫句子…";
+  try{const arr=await sampleFn.json(`Write 5 NEW natural business-English sentences (8–15 words) typical of TOEIC workplace situations, for a Taiwanese learner around TOEIC ${S.est}. Include sounds Chinese speakers find hard (th, v, l/r, final -ed/-s). Return ONLY a JSON array of [english, 繁體中文翻譯] pairs.`,{modelTier:"quick"});
+    const ok=(Array.isArray(arr)?arr:[]).filter(x=>Array.isArray(x)&&typeof x[0]==="string"&&x[0].length<160).map(x=>[x[0],String(x[1]||"")]);
+    if(!ok.length)throw{};S.aiSay=(S.aiSay||[]).concat(ok).slice(-60);save();SP.s=ok[0];showSentence();msg.textContent=`新增 ${ok.length} 句。`}
+  catch(e){msg.textContent=e&&e.code==="not_granted"?"你沒有允許使用 AI。":"產生失敗，請再試一次。"}finally{btn.disabled=false}
+}
+
+/* ---------- 不在 Claude 裡時：用 Chrome 內建語音辨識 ---------- */
+function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  let rec=null,on=false;const h={p:[],f:[],s:[]};
+  return {start(){return new Promise((res,rej)=>{rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.continuous=true;
+      rec.onstart=()=>{on=true;h.s.forEach(f=>f({state:"listening"}));res()};
+      rec.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)h.f.forEach(f=>f({text:" "+r[0].transcript.trim()}));else interim+=r[0].transcript}h.p.forEach(f=>f({text:interim}))};
+      rec.onerror=ev=>{if(!on)rej({code:ev.error==="not-allowed"?"not_granted":ev.error})};
+      rec.onend=()=>{on=false;h.s.forEach(f=>f({state:"idle"}))};
+      try{rec.start()}catch(e){rej(e)}})},
+    stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()},active:()=>on,
+    onPartial:f=>h.p.push(f),onFinal:f=>h.f.push(f),onState:f=>h.s.push(f)}}
+function useWebDict(){if(dict)return;dict=webDict();if(dict){wireDict();if(view==="speak")speak()}}
+
+/* ---------- 啟動 ---------- */
+go(S.placed?"home":"welcome");
+if(window.claude&&claude.use){
+  connectDb();
+  claude.use("sample").then(s=>{sampleFn=s;if(s&&view==="home")home();if(s&&view==="speak"&&$("#aisay"))$("#aisay").hidden=false}).catch(()=>{});
+  claude.use("tts").then(t=>{tts=t}).catch(()=>{});
+  claude.use("dictation").then(d=>{if(d){dict=d;wireDict();if(view==="speak")speak()}else useWebDict()}).catch(useWebDict);
+} else useWebDict();
+}
+</script>
+
+</body>
+</html>
